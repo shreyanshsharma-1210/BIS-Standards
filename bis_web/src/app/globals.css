@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ======================================================================
+       Institutional Blue Government Portal Design Tokens (UX4G-Aligned)
+       ====================================================================== */
+    --ux4g-font-family-base: var(--font-ux4g-sans), var(--font-geist-sans), "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ux4g-font-family-display: var(--font-ux4g-display), var(--font-ux4g-sans), "Noto Sans Display", "Noto Sans", sans-serif;
+    --ux4g-font-family-mono: var(--font-geist-mono), "Consolas", "Monaco", monospace;
+
+    /* Primary (Institutional Blue — #173B65 / #315F8C) */
+    --ux4g-color-primary-50: #eef3f8;
+    --ux4g-color-primary-100: #dce6f1;
+    --ux4g-color-primary-200: #b8cde3;
+    --ux4g-color-primary-300: #8fb1d4;
+    --ux4g-color-primary-400: #5c89b6;
+    --ux4g-color-primary-500: #315f8c;
+    --ux4g-color-primary-600: #173b65;
+    --ux4g-color-primary-700: #173b65;
+    --ux4g-color-primary-800: #123054;
+    --ux4g-color-primary-900: #0f2947;
+    --ux4g-color-primary-950: #0a1d33;
+    --ux4g-color-brand-primary: #173b65;
+
+    /* Secondary (Warm Gold-Amber Accent — #D9A441 / #8A5A00) */
+    --ux4g-color-secondary-50: #fffbeb;
+    --ux4g-color-secondary-100: #fef3c7;
+    --ux4g-color-secondary-300: #fcd34d;
+    --ux4g-color-secondary-500: #d9a441;
+    --ux4g-color-secondary-600: #8a5a00;
+    --ux4g-color-brand-secondary: #d9a441;
+
+    /* Semantic Compliance & QCO State Ramps (WCAG 2.1 AA Verified) */
+    --ux4g-color-green-50: #ecfdf3;
+    --ux4g-color-green-100: #d1fae5;
+    --ux4g-color-green-300: #86efac;
+    --ux4g-color-green-600: #116b2d;
+    --ux4g-color-green-700: #116b2d;
+    --ux4g-color-green-800: #0d5423;
+    --ux4g-color-brand-tertiary: #116b2d;
+
+    --ux4g-color-red-50: #fef2f2;
+    --ux4g-color-red-100: #fee2e2;
+    --ux4g-color-red-300: #fca5a5;
+    --ux4g-color-red-600: #b91c1c;
+    --ux4g-color-red-700: #b91c1c;
+    --ux4g-color-red-800: #991b1b;
+
+    --ux4g-color-orange-50: #fffbeb;
+    --ux4g-color-orange-100: #fef3c7;
+    --ux4g-color-orange-300: #fcd34d;
+    --ux4g-color-orange-600: #b45309;
+    --ux4g-color-orange-700: #8a4b00;
+    --ux4g-color-orange-800: #8a4b00;
+    --ux4g-color-orange-900: #78350f;
+
+    --ux4g-color-blue-50: #eef3f8;
+    --ux4g-color-blue-100: #dce6f1;
+    --ux4g-color-blue-700: #315f8c;
+    --ux4g-color-blue-800: #173b65;
+    --ux4g-color-blue-900: #0f2947;
+
+    /* Neutral Functional Scale (#F3F5F7 Canvas, #FFFFFF Surface, #263746 Ink) */
+    --ux4g-color-neutral-0: #ffffff;
+    --ux4g-color-neutral-50: #f8fafc;
+    --ux4g-color-neutral-100: #f3f5f7;
+    --ux4g-color-neutral-200: #d5dce4;
+    --ux4g-color-neutral-300: #cbd5e1;
+    --ux4g-color-neutral-400: #94a3b8;
+    --ux4g-color-neutral-500: #64748b;
+    --ux4g-color-neutral-600: #4f6070;
+    --ux4g-color-neutral-700: #334155;
+    --ux4g-color-neutral-800: #263746;
+    --ux4g-color-neutral-900: #263746;
+    --ux4g-color-neutral-950: #0f2947;
+
+    /* Semantic Surface, Text & Border Tokens */
+    --ux4g-color-surface-primary: #ffffff;
+    --ux4g-color-surface-secondary: #f3f5f7;
+    --ux4g-color-surface-tertiary: #edf2f7;
+    --ux4g-color-text-primary: #263746;
+    --ux4g-color-text-secondary: #4f6070;
+    --ux4g-color-text-tertiary: #64748b;
+    --ux4g-color-text-link: #315f8c;
+    --ux4g-color-text-link-hover: #173b65;
+    --ux4g-color-border-default: #d5dce4;
+    --ux4g-color-border-hover: #94a3b8;
+    --ux4g-color-border-focus: #173b65;
+
+    /* Radius & Shadows */
+    --ux4g-radius-1: 2px;
+    --ux4g-radius-2: 4px;
+    --ux4g-radius-3: 6px;
+    --ux4g-shadow-focus: 0 0 0 3px rgba(23, 59, 101, 0.28);
+
+    /* Tailwind / Radix HSL Mappings */
+    --background: 210 20% 96%;       /* #F3F5F7 */
+    --foreground: 208 30% 21%;       /* #263746 */
+
+    --card: 0 0% 100%;               /* #FFFFFF */
+    --card-foreground: 208 30% 21%;  /* #263746 */
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 208 30% 21%;
+
+    --primary: 212 63% 24%;          /* #173B65 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 139 72% 24%;        /* #116B2D */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 96%;            /* #F3F5F7 */
+    --muted-foreground: 209 17% 37%; /* #4F6070 */
+
+    --accent: 211 43% 95%;           /* #EEF3F8 */
+    --accent-foreground: 212 63% 24%;
+
+    --destructive: 0 74% 42%;        /* #B91C1C */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 212 22% 86%;           /* #D5DCE4 */
+    --input: 214 20% 69%;            /* #94A3B8 */
+    --ring: 212 63% 24%;             /* #173B65 */
+
+    --radius: 0.25rem;               /* 4px formal government radius */
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  html[data-font-scale="sm"] {
+    font-size: 14.5px;
+  }
+
+  html[data-font-scale="md"] {
+    font-size: 16px;
+  }
+
+  html[data-font-scale="lg"] {
+    font-size: 17.5px;
+  }
+
+  /* High-contrast accessibility mode (GIGW 3.0 & WCAG 2.1 AA) */
+  html.high-contrast {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 212 75% 18%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 139 85% 20%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 10%;
+    --accent: 48 100% 90%;
+    --accent-foreground: 0 0% 0%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 212 80% 20%;
+    --ux4g-color-border-default: #1e293b;
+    --ux4g-color-text-secondary: #0f172a;
+    --ux4g-color-surface-secondary: #ffffff;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: var(--ux4g-font-family-base);
+    color: var(--ux4g-color-text-primary);
+    background-color: var(--ux4g-color-surface-secondary);
+  }
+
+  h1,
+  h2 {
+    font-family: var(--ux4g-font-family-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ux4g-color-border-focus);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .gov-section-heading {
+    @apply relative pb-2 text-lg font-bold tracking-tight text-ux4g-primary-700;
+    font-family: var(--ux4g-font-family-display);
+  }
+
+  .gov-section-heading::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 3.5rem;
+    height: 2px;
+    background-color: var(--ux4g-color-brand-secondary);
+  }
+}
+
+/* Skip link for keyboard & screen reader users (GIGW 3.0 / WCAG 2.4.1) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--ux4g-color-primary-700);
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.recharts-wrapper :focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

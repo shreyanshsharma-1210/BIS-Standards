@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compliance Service Concept — BIS AI Standards Engine</title>
+  <style>
+    :root {
+      --gov-blue-primary: #173B65;
+      --gov-blue-dark: #0F2947;
+      --gov-blue-secondary: #315F8C;
+      --gov-accent-warm: #D9A441;
+      --gov-bg-canvas: #F3F5F7;
+      --gov-surface: #FFFFFF;
+      --gov-text-primary: #263746;
+      --gov-text-muted: #4F6070;
+      --gov-border: #D5DCE4;
+      --pass-text: #116B2D; --pass-bg: #ECFDF3; --pass-bd: #86EFAC;
+      --fail-text: #B91C1C; --fail-bg: #FEF2F2; --fail-bd: #FCA5A5;
+      --warn-text: #8A4B00; --warn-bg: #FFFBEB; --warn-bd: #FCD34D;
+      --na-text: #475569;   --na-bg: #F1F5F9;   --na-bd: #CBD5E1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans", "Segoe UI", system-ui, sans-serif;
+      background: var(--gov-bg-canvas); color: var(--gov-text-primary);
+      line-height: 1.5; font-size: 16px;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .utility-bar { background: var(--gov-blue-dark); color: #E2E8F0; font-size: 12.5px; }
+    .utility-inner { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; flex-wrap: wrap; gap: 8px; }
+    .utility-bar a { color: #E2E8F0; text-decoration: none; }
+    .identity-band { background: #FFFFFF; border-bottom: 1px solid var(--gov-border); }
+    .identity-inner { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 4px; background: var(--gov-blue-primary); display: flex; align-items: center; justify-content: center; }
+    .brand-title { font-size: 20px; font-weight: 700; color: var(--gov-blue-primary); }
+    .brand-sub { font-size: 12.5px; color: var(--gov-text-muted); }
+    .primary-nav { background: var(--gov-blue-primary); border-bottom: 3px solid var(--gov-accent-warm); }
+    .nav-list { display: flex; list-style: none; flex-wrap: wrap; }
+    .nav-link { display: block; padding: 11px 16px; color: #F1F5F9; font-size: 14px; font-weight: 600; text-decoration: none; border-right: 1px solid rgba(255,255,255,0.1); }
+    .nav-link.active { background: var(--gov-blue-dark); box-shadow: inset 0 -3px 0 var(--gov-accent-warm); }
+
+    main { padding: 20px 0 40px; }
+    .breadcrumbs { font-size: 13px; color: var(--gov-text-muted); margin-bottom: 14px; }
+    .breadcrumbs a { color: var(--gov-blue-secondary); text-decoration: none; font-weight: 600; }
+
+    /* Institutional Page Title Band (No SaaS pills) */
+    .page-title-band {
+      background: #FFFFFF; border: 1px solid var(--gov-border); border-left: 5px solid var(--gov-blue-primary);
+      border-radius: 4px; padding: 18px 22px; margin-bottom: 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .page-title-band h1 { font-size: 24px; font-weight: 700; color: var(--gov-blue-primary); margin-bottom: 4px; }
+    .page-title-band p { font-size: 14px; color: var(--gov-text-muted); max-width: 760px; }
+    .btn-outline {
+      background: #FFFFFF; border: 1px solid var(--gov-blue-secondary); color: var(--gov-blue-primary);
+      padding: 9px 16px; border-radius: 4px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--gov-blue-primary); border: none; color: #FFFFFF;
+      padding: 10px 20px; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+
+    /* Form Panel */
+    .panel { background: #FFFFFF; border: 1px solid var(--gov-border); border-radius: 4px; margin-bottom: 22px; }
+    .panel-head {
+      background: #EDF2F7; border-bottom: 1px solid var(--gov-border); padding: 11px 18px;
+      font-size: 14.5px; font-weight: 700; color: var(--gov-blue-primary);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .panel-body { padding: 18px 20px; }
+    .form-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; }
+    label { display: block; font-size: 13.5px; font-weight: 700; color: var(--gov-text-primary); margin-bottom: 6px; }
+    textarea, input, select {
+      width: 100%; border: 1px solid #94A3B8; border-radius: 4px; padding: 9px 12px;
+      font-size: 14px; font-family: inherit; color: var(--gov-text-primary); background: #FFFFFF;
+    }
+    .form-footer {
+      display: flex; justify-content: space-between; align-items: center; margin-top: 16px;
+      padding-top: 14px; border-top: 1px solid var(--gov-border); flex-wrap: wrap; gap: 10px;
+    }
+
+    /* Results Summary + Table */
+    .summary-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .summary-box { border: 1px solid var(--gov-border); border-radius: 4px; padding: 12px 16px; background: #F8FAFC; }
+    .summary-box .k { font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--gov-text-muted); }
+    .summary-box .v { font-size: 18px; font-weight: 700; color: var(--gov-blue-primary); margin-top: 3px; }
+    .alert-warn {
+      background: var(--warn-bg); border: 1px solid var(--warn-bd); border-left: 4px solid var(--warn-text);
+      padding: 12px 16px; border-radius: 4px; font-size: 13.5px; color: var(--warn-text); margin-bottom: 18px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 10px 12px; border: 1px solid var(--gov-border); text-align: left; }
+    th { background: #EDF2F7; color: var(--gov-blue-primary); font-size: 12px; text-transform: uppercase; }
+    tbody tr:nth-child(even) { background: #F8FAFC; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 11.5px; font-weight: 700; }
+    .b-pass { background: var(--pass-bg); color: var(--pass-text); border: 1px solid var(--pass-bd); }
+    .b-fail { background: var(--fail-bg); color: var(--fail-text); border: 1px solid var(--fail-bd); }
+    .b-unk  { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-bd); }
+    .b-na   { background: var(--na-bg);   color: var(--na-text);   border: 1px solid var(--na-bd); }
+
+    footer { background: var(--gov-blue-primary); color: #E2E8F0; border-top: 4px solid var(--gov-accent-warm); padding: 18px 0; font-size: 12.5px; }
+
+    @media (max-width: 768px) {
+      .form-grid, .summary-bar { grid-template-columns: 1fr; }
+      .nav-list { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span>AITR Indore · Dept. of Information Technology (B.Tech Major Project Prototype)</span>
+      <span>Skip to main content · A- / A / A+ · High Contrast · Help</span>
+    </div>
+  </div>
+  <header class="identity-band" role="banner">
+    <div class="container identity-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+            <rect x="3" y="3" width="22" height="22" rx="2" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M7 9h14" stroke="#D9A441" stroke-width="2.5"/>
+            <path d="M7 14h10M7 19h8" stroke="#FFFFFF" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">BIS AI Standards Engine</div>
+          <div class="brand-sub">Indian Standards Identification &amp; Procurement Compliance Support Portal</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <nav class="primary-nav" aria-label="Primary navigation">
+    <div class="container">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#">Overview</a></li>
+        <li><a class="nav-link" href="#">AI Recommendation</a></li>
+        <li><a class="nav-link" href="#">Search Standards</a></li>
+        <li><a class="nav-link active" href="#" aria-current="page">Compliance Check</a></li>
+        <li><a class="nav-link" href="#">Tender Analyzer</a></li>
+        <li><a class="nav-link" href="#">Standards Catalogue</a></li>
+        <li><a class="nav-link" href="#">Reports</a></li>
+        <li><a class="nav-link" href="#">Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="#">Overview</a> &rsaquo; <span>Compliance Evaluation</span>
+      </nav>
+
+      <section class="page-title-band">
+        <div>
+          <h1>Procurement Compliance Evaluator</h1>
+          <p>Deterministic evaluation of product parameters (SI unit-normalized), Indian Standard edition currency, and audited Quality Control Order (QCO) evidence states.</p>
+        </div>
+        <button class="btn-outline" type="button">Export Gap Report (PDF)</button>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <span>Procurement Input &amp; Declared Standards</span>
+          <span style="font-size:12px;font-weight:500;color:var(--gov-text-muted);">Sample Profile: 1100 V PVC Insulated Copper Cable</span>
+        </div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <div>
+              <label for="prod-desc">Product / Technical Specification Description</label>
+              <textarea id="prod-desc" rows="4">PVC insulated unsheathed copper conductor cable, rated voltage 1100 V, conductor cross-section 2.5 sq mm, insulation thickness 0.8 mm, conductor resistance 7.41 ohm/km at 20 C</textarea>
+            </div>
+            <div>
+              <label for="sector">Procurement Sector</label>
+              <select id="sector" style="margin-bottom:12px;">
+                <option>Cables, Wires &amp; Conductors</option>
+              </select>
+              <label for="declared-is">Declared Indian Standards (Optional)</label>
+              <input id="declared-is" type="text" value="IS 694:2010" />
+            </div>
+          </div>
+          <div class="form-footer">
+            <span style="font-size:13px;color:var(--gov-text-muted);">Deterministic Python rules apply; <strong>UNKNOWN</strong> parameters cap grades and are never treated as PASS.</span>
+            <button class="btn-primary" type="button">Run Deterministic Compliance Check</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">Deterministic Evaluation Output — IS 694:2010</div>
+        <div class="panel-body">
+          <div class="summary-bar">
+            <div class="summary-box">
+              <div class="k">Overall Grade</div>
+              <div class="v" style="color:var(--warn-text);">CONDITIONALLY COMPLIANT</div>
+            </div>
+            <div class="summary-box">
+              <div class="k">Deterministic Score</div>
+              <div class="v">78% (Capped by UNKNOWN)</div>
+            </div>
+            <div class="summary-box">
+              <div class="k">QCO Evidence State</div>
+              <div class="v"><span class="badge b-pass">VERIFIED MANDATORY QCO</span></div>
+            </div>
+          </div>
+
+          <div class="alert-warn" role="alert">
+            <strong>Epistemic Safety Notice (UNKNOWN ≠ PASS):</strong> 1 parameter threshold could not be confirmed from indexed clauses and requires manual engineering review before procurement sign-off.
+          </div>
+
+          <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Supplied Value</th>
+                <th scope="col">Standard Limit</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Rated Voltage Grade</td>
+                <td>1100 V (Normalized: 1100 V)</td>
+                <td>&le; 1100 V AC (IS 694:2010)</td>
+                <td><span class="badge b-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td>Conductor Resistance (20 &deg;C)</td>
+                <td>7.41 &Omega;/km</td>
+                <td>&le; 7.41 &Omega;/km (2.5 mm&sup2; Cu)</td>
+                <td><span class="badge b-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td>Spark Test Voltage</td>
+                <td>Not specified in input</td>
+                <td>Clause 15.2 Threshold</td>
+                <td><span class="badge b-unk">UNKNOWN (Manual Review)</span></td>
+              </tr>
+              <tr>
+                <td>Compressive Strength (OPC)</td>
+                <td>&mdash;</td>
+                <td>Cement Sector Only</td>
+                <td><span class="badge b-na">NOT APPLICABLE</span></td>
+              </tr>
+              <tr>
+                <td>Legacy Citation Test</td>
+                <td>IS 8112:1989</td>
+                <td>Superseded by IS 269:2015</td>
+                <td><span class="badge b-fail">FAIL (Superseded)</span></td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <span>BIS AI Standards Engine · AITR Indore (Academic Prototype) · Last Updated: 30 Nov 2026</span>
+      <span>Help · Accessibility · Sitemap · Disclaimer</span>
+    </div>
+  </footer>
+</body>
+</html>

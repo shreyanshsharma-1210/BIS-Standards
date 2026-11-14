@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homepage Concept — BIS AI Standards Engine</title>
+  <style>
+    :root {
+      --gov-blue-primary: #173B65;
+      --gov-blue-dark: #0F2947;
+      --gov-blue-secondary: #315F8C;
+      --gov-accent-warm: #D9A441;
+      --gov-accent-warm-ink: #8A5A00;
+      --gov-bg-canvas: #F3F5F7;
+      --gov-surface: #FFFFFF;
+      --gov-text-primary: #263746;
+      --gov-text-muted: #4F6070;
+      --gov-border: #D5DCE4;
+      --pass-text: #116B2D; --pass-bg: #ECFDF3; --pass-bd: #86EFAC;
+      --warn-text: #8A4B00; --warn-bg: #FFFBEB; --warn-bd: #FCD34D;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans", "Segoe UI", system-ui, sans-serif;
+      background: var(--gov-bg-canvas);
+      color: var(--gov-text-primary);
+      line-height: 1.5;
+      font-size: 16px;
+    }
+    a { color: var(--gov-blue-secondary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+    /* 1. Utility & Accessibility Strip */
+    .utility-bar {
+      background: var(--gov-blue-dark);
+      color: #E2E8F0;
+      font-size: 12.5px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .utility-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 7px 0;
+    }
+    .utility-left, .utility-right { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .utility-bar a { color: #E2E8F0; }
+    .utility-btn {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.28);
+      color: #FFFFFF; padding: 2px 8px; border-radius: 3px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .utility-btn.active { background: #FFFFFF; color: var(--gov-blue-dark); }
+
+    /* 2. Identity Band */
+    .identity-band { background: var(--gov-surface); border-bottom: 1px solid var(--gov-border); }
+    .identity-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 4px; background: var(--gov-blue-primary);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      border: 1px solid var(--gov-blue-dark);
+    }
+    .brand-title { font-size: 21px; font-weight: 700; color: var(--gov-blue-primary); line-height: 1.2; }
+    .brand-sub { font-size: 13px; color: var(--gov-text-muted); }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
+      border: 1px solid var(--pass-bd); background: var(--pass-bg); color: var(--pass-text);
+      border-radius: 4px; font-size: 12.5px; font-weight: 600;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pass-text); }
+
+    /* 3. Primary Institutional Blue Navigation */
+    .primary-nav { background: var(--gov-blue-primary); border-bottom: 3px solid var(--gov-accent-warm); }
+    .nav-list { display: flex; flex-wrap: wrap; list-style: none; }
+    .nav-link {
+      display: block; padding: 12px 16px; color: #F1F5F9; font-size: 14px; font-weight: 600;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav-link:hover { background: var(--gov-blue-secondary); color: #FFFFFF; text-decoration: none; }
+    .nav-link.active { background: var(--gov-blue-dark); color: #FFFFFF; box-shadow: inset 0 -3px 0 var(--gov-accent-warm); }
+
+    /* 4. Prototype Notice Strip */
+    .notice-strip {
+      background: var(--warn-bg); border-bottom: 1px solid var(--warn-bd);
+      font-size: 13px; color: var(--warn-text); padding: 8px 0;
+    }
+    .notice-tag {
+      display: inline-block; background: var(--warn-text); color: #FFFFFF;
+      font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 3px;
+      text-transform: uppercase; letter-spacing: 0.04em; margin-right: 8px;
+    }
+
+    main { padding: 26px 0 40px; }
+
+    /* 5. National Portal-Inspired Search Banner */
+    .search-banner {
+      background: var(--gov-surface); border: 1px solid var(--gov-border);
+      border-top: 4px solid var(--gov-blue-primary); border-radius: 4px;
+      padding: 26px 28px; margin-bottom: 24px;
+    }
+    .search-banner h1 { font-size: 26px; font-weight: 700; color: var(--gov-blue-primary); margin-bottom: 6px; }
+    .search-banner p { font-size: 14.5px; color: var(--gov-text-muted); max-width: 820px; margin-bottom: 18px; }
+    .search-form { display: flex; gap: 10px; max-width: 860px; }
+    .search-input {
+      flex: 1; height: 44px; padding: 0 14px; font-size: 15px; color: var(--gov-text-primary);
+      border: 1px solid #94A3B8; border-radius: 4px; background: #FFFFFF;
+    }
+    .btn-primary {
+      height: 44px; padding: 0 22px; background: var(--gov-blue-primary); color: #FFFFFF;
+      border: none; border-radius: 4px; font-size: 14.5px; font-weight: 600; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--gov-blue-secondary); }
+    .trending-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font-size: 13px; }
+    .trending-label { font-weight: 700; color: var(--gov-text-primary); }
+    .topic-chip {
+      background: var(--gov-bg-canvas); border: 1px solid var(--gov-border); color: var(--gov-blue-primary);
+      padding: 4px 10px; border-radius: 4px; font-size: 12.5px; font-weight: 500;
+    }
+
+    /* 6. MyGov-Inspired Verified Corpus Statistics Strip */
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 26px;
+    }
+    .stat-card {
+      background: var(--gov-surface); border: 1px solid var(--gov-border);
+      border-left: 4px solid var(--gov-blue-secondary); border-radius: 4px; padding: 14px 18px;
+    }
+    .stat-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gov-text-muted); }
+    .stat-value { font-size: 26px; font-weight: 700; color: var(--gov-blue-primary); margin: 2px 0; }
+    .stat-sub { font-size: 12.5px; color: var(--gov-text-muted); }
+
+    /* 7. Section Headings */
+    .section-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      border-bottom: 2px solid var(--gov-border); padding-bottom: 8px; margin-bottom: 16px;
+    }
+    .section-head h2 {
+      font-size: 19px; font-weight: 700; color: var(--gov-blue-primary);
+      position: relative;
+    }
+    .section-head h2::after {
+      content: ""; position: absolute; left: 0; bottom: -10px; width: 64px; height: 2px;
+      background: var(--gov-accent-warm);
+    }
+
+    /* 8. Quick Access Service Grid */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+    .service-card {
+      background: var(--gov-surface); border: 1px solid var(--gov-border); border-radius: 4px;
+      padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .service-card:hover { border-color: var(--gov-blue-secondary); }
+    .service-kicker { font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--gov-blue-secondary); margin-bottom: 4px; }
+    .service-card h3 { font-size: 16.5px; font-weight: 700; color: var(--gov-blue-primary); margin-bottom: 6px; }
+    .service-card p { font-size: 13.5px; color: var(--gov-text-muted); margin-bottom: 12px; }
+    .service-action { font-size: 13px; font-weight: 700; color: var(--gov-blue-primary); }
+
+    /* 9. Featured Standards & Announcements */
+    .two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
+    .panel { background: var(--gov-surface); border: 1px solid var(--gov-border); border-radius: 4px; overflow: hidden; }
+    .panel-head {
+      background: #EDF2F7; border-bottom: 1px solid var(--gov-border); padding: 11px 18px;
+      font-size: 15px; font-weight: 700; color: var(--gov-blue-primary);
+    }
+    .panel-body { padding: 16px 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--gov-border); }
+    th { font-size: 12px; text-transform: uppercase; color: var(--gov-text-muted); background: #F8FAFC; }
+    .mono { font-family: "Consolas", monospace; font-weight: 600; color: var(--gov-blue-primary); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 11.5px; font-weight: 700; }
+    .badge-pass { background: var(--pass-bg); color: var(--pass-text); border: 1px solid var(--pass-bd); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-bd); }
+    .bulletin-item { padding: 10px 0; border-bottom: 1px solid var(--gov-border); font-size: 13.5px; }
+    .bulletin-item:last-child { border-bottom: none; }
+    .bulletin-item strong { color: var(--gov-blue-primary); display: block; margin-bottom: 2px; }
+
+    /* 10. GIGW Institutional Footer */
+    footer { background: var(--gov-blue-primary); color: #E2E8F0; border-top: 4px solid var(--gov-accent-warm); }
+    .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; padding: 32px 0; font-size: 13px; }
+    footer h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #FFFFFF; margin-bottom: 10px; }
+    footer ul { list-style: none; }
+    footer li { margin-bottom: 6px; }
+    footer a { color: #CBD5E1; }
+    .footer-bottom {
+      background: var(--gov-blue-dark); border-top: 1px solid rgba(255,255,255,0.12);
+      padding: 12px 0; font-size: 12px; color: #CBD5E1;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 14px; }
+      .nav-list { display: none; }
+      .search-form { flex-direction: column; }
+      .stats-strip, .services-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span>AITR Indore · Dept. of Information Technology (B.Tech Major Project Prototype)</span>
+        <span>|</span>
+        <a href="https://www.bis.gov.in/" target="_blank" rel="noreferrer">Official BIS Portal ↗</a>
+      </div>
+      <div class="utility-right">
+        <a href="#main-content">Skip to main content</a>
+        <button class="utility-btn" type="button">A-</button>
+        <button class="utility-btn active" type="button">A</button>
+        <button class="utility-btn" type="button">A+</button>
+        <button class="utility-btn" type="button">High Contrast</button>
+        <a href="#help">Help</a>
+        <a href="#accessibility">Accessibility</a>
+        <a href="#disclaimer">Disclaimer</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="identity-band" role="banner">
+    <div class="container identity-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect x="3" y="3" width="22" height="22" rx="2" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M7 9h14" stroke="#D9A441" stroke-width="2.5"/>
+            <path d="M7 14h10M7 19h8" stroke="#FFFFFF" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">BIS AI Standards Engine</div>
+          <div class="brand-sub">Indian Standards Identification &amp; Procurement Compliance Support Portal</div>
+        </div>
+      </div>
+      <div class="status-pill"><span class="status-dot"></span> System Online · 1,000 Indexed Standards</div>
+    </div>
+  </header>
+
+  <nav class="primary-nav" aria-label="Primary navigation">
+    <div class="container">
+      <ul class="nav-list">
+        <li><a class="nav-link active" href="#" aria-current="page">Overview</a></li>
+        <li><a class="nav-link" href="#">AI Recommendation</a></li>
+        <li><a class="nav-link" href="#">Search Standards</a></li>
+        <li><a class="nav-link" href="#">Compliance Check</a></li>
+        <li><a class="nav-link" href="#">Tender Analyzer</a></li>
+        <li><a class="nav-link" href="#">Standards Catalogue</a></li>
+        <li><a class="nav-link" href="#">Reports</a></li>
+        <li><a class="nav-link" href="#">Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="notice-strip" role="note">
+    <div class="container">
+      <span class="notice-tag">Academic Prototype</span>
+      Not an official BIS or Government of India portal. Always verify authoritative standards and Gazette QCOs at bis.gov.in.
+    </div>
+  </div>
+
+  <main id="main-content">
+    <div class="container">
+      <section class="search-banner">
+        <h1>Find Applicable Indian Standards &amp; Verify Procurement Compliance</h1>
+        <p>Search the curated 1,000-standard BIS corpus by IS designation, product description, or technical parameter, or evaluate tender documents against deterministic SI-unit rules and audited QCO records.</p>
+        <form class="search-form">
+          <input class="search-input" type="search" aria-label="Search Indian Standards" placeholder="Enter IS code (e.g., IS 694:2010), material, or procurement specification..." />
+          <button class="btn-primary" type="submit">Search Standards</button>
+        </form>
+        <div class="trending-row">
+          <span class="trending-label">Frequent Queries:</span>
+          <a class="topic-chip" href="#">IS 694:2010 (PVC Cables)</a>
+          <a class="topic-chip" href="#">IS 269:2015 (OPC Cement)</a>
+          <a class="topic-chip" href="#">Drinking water quality limits</a>
+          <a class="topic-chip" href="#">LED street lighting luminaires</a>
+        </div>
+      </section>
+
+      <section class="stats-strip" aria-label="Verified Corpus Highlights">
+        <div class="stat-card">
+          <div class="stat-label">Canonical Standards</div>
+          <div class="stat-value">1,000</div>
+          <div class="stat-sub">820 Current · 180 Superseded</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Indexed Passages</div>
+          <div class="stat-value">24,353</div>
+          <div class="stat-sub">Across 16 BIS Technical Divisions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Audited QCO Entries</div>
+          <div class="stat-value">44</div>
+          <div class="stat-sub">33 Verified Mandatory Orders</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Retrieval Architecture</div>
+          <div class="stat-value">Hybrid RRF</div>
+          <div class="stat-sub">BM25 + TF-IDF + BGE Dense + MiniLM</div>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <h2>Procurement &amp; Standards Services</h2>
+        <span style="font-size:13px;color:var(--gov-text-muted);">6 Core Decision-Support Modules</span>
+      </div>
+      <section class="services-grid">
+        <article class="service-card">
+          <div>
+            <div class="service-kicker">Discovery</div>
+            <h3>Search Standards</h3>
+            <p>Hybrid lexical and dense retrieval with division filters, supersession flags, and product PDF matching.</p>
+          </div>
+          <a class="service-action" href="#">Open Standards Search →</a>
+        </article>
+        <article class="service-card">
+          <div>
+            <div class="service-kicker">Advisory</div>
+            <h3>AI Recommendations</h3>
+            <p>Citation-verified procurement guidance anchored to retrieved corpus passages with offline extractive fallback.</p>
+          </div>
+          <a class="service-action" href="#">Open Guided Assistant →</a>
+        </article>
+        <article class="service-card">
+          <div>
+            <div class="service-kicker">Verification</div>
+            <h3>Product Compliance</h3>
+            <p>Deterministic SI-unit clause evaluation enforcing strict separation of UNKNOWN from PASS.</p>
+          </div>
+          <a class="service-action" href="#">Evaluate Product →</a>
+        </article>
+        <article class="service-card">
+          <div>
+            <div class="service-kicker">RFP / Tender</div>
+            <h3>Tender Analysis</h3>
+            <p>Upload PDF, DOCX, or TXT tender clauses to generate requirement-wise compliance matrices.</p>
+          </div>
+          <a class="service-action" href="#">Analyse Tender Document →</a>
+        </article>
+        <article class="service-card">
+          <div>
+            <div class="service-kicker">Registry</div>
+            <h3>Standards Catalogue</h3>
+            <p>Browse, sort, and export CSV records across 1,000 deduplicated current and superseded standards.</p>
+          </div>
+          <a class="service-action" href="#">Browse Catalogue →</a>
+        </article>
+        <article class="service-card">
+          <div>
+            <div class="service-kicker">Deliverables</div>
+            <h3>Reports &amp; Exports</h3>
+            <p>Access session analysis history and download formatted DOCX, PDF, CSV, and HTML audit deliverables.</p>
+          </div>
+          <a class="service-action" href="#">View Export Register →</a>
+        </article>
+      </section>
+
+      <div class="two-col">
+        <section class="panel">
+          <div class="panel-head">Featured Indexed Standards &amp; QCO Status</div>
+          <div class="panel-body" style="padding:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Designation</th>
+                  <th scope="col">Scope Summary</th>
+                  <th scope="col">Edition</th>
+                  <th scope="col">QCO Audit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">IS 694:2010</td>
+                  <td>PVC Insulated Cables (up to 1100 V)</td>
+                  <td><span class="badge badge-pass">Current</span></td>
+                  <td><span class="badge badge-pass">VERIFIED</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">IS 269:2015</td>
+                  <td>Ordinary Portland Cement (33/43/53 Grade)</td>
+                  <td><span class="badge badge-pass">Current</span></td>
+                  <td><span class="badge badge-pass">VERIFIED</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">IS 8112:1989</td>
+                  <td>43 Grade OPC (Legacy Reference)</td>
+                  <td><span class="badge badge-warn">Superseded</span></td>
+                  <td><span class="badge badge-warn">SUPERSEDED</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">Verification Policy &amp; Operational Advisories</div>
+          <div class="panel-body">
+            <div class="bulletin-item">
+              <strong>Strict UNKNOWN ≠ PASS Epistemic Gate</strong>
+              Missing thresholds or unverified units remain tagged UNKNOWN and deterministically cap compliance grades.
+            </div>
+            <div class="bulletin-item">
+              <strong>QCO Audit Scope Transparency</strong>
+              QCO statuses reflect 44 offline audited entries (33 VERIFIED, 6 N/A, 2 SUPERSEDED, 2 NOT_FOUND, 1 AMBIGUOUS).
+            </div>
+            <div class="bulletin-item">
+              <strong>Deterministic Offline Readiness</strong>
+              Search, compliance rules, and DOCX/PDF exports operate without external LLM API connectivity.
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <h3>Core Workflows</h3>
+        <ul>
+          <li><a href="#">Portal Overview</a></li>
+          <li><a href="#">Search Standards</a></li>
+          <li><a href="#">AI Recommendations</a></li>
+          <li><a href="#">Compliance Check</a></li>
+          <li><a href="#">Tender Analyzer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Standards &amp; Reports</h3>
+        <ul>
+          <li><a href="#">Standards Catalogue</a></li>
+          <li><a href="#">Session Export Register</a></li>
+          <li><a href="#">Corpus Diagnostics</a></li>
+          <li><a href="#">OpenAPI Schema (/docs)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Governance &amp; Policies</h3>
+        <ul>
+          <li><a href="#">Help &amp; User Guide</a></li>
+          <li><a href="#">Accessibility Statement</a></li>
+          <li><a href="#">Portal Sitemap</a></li>
+          <li><a href="#">Academic Disclaimer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Project Ownership</h3>
+        <p style="color:#CBD5E1;line-height:1.55;">
+          B.Tech Major Project (2026–2027)<br/>
+          Dept. of Information Technology, Acropolis Institute of Technology and Research, Indore.<br/>
+          <strong>Last Updated:</strong> 30 Nov 2026
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <span>Academic prototype only. Refer to official BIS publications for statutory procurement determinations.</span>
+        <span>Help · Accessibility · Sitemap · Disclaimer</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
