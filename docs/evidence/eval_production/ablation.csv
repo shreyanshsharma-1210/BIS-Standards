@@ -1,0 +1,7 @@
+config,bm25,tfidf,dense,fusion,rerank,hit@1,hit@3,hit@5,hit@10,hit@1_end_to_end,hit@5_end_to_end,mrr@5,mrr@10,exact_edition,hard_n,hard_hit@5,hard_mrr@5,latency_p50_ms,latency_p95_ms,latency_p99_ms,rag_p95_ms,superseded_first,superseded_exposure,coverage,note
+tfidf_only,False,True,False,-,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4,0.0,0.0,1.21,3.31,4.06,,0.0303,0.0,0.5893,"the pre-existing bis_data index, no BM25, no vectors"
+bm25_only,True,False,False,-,False,0.5758,0.697,0.7273,0.8182,0.3393,0.4286,0.6389,0.65,0.7879,4,0.75,0.625,120.21,281.87,364.81,,0.0,0.0,0.5893,sparse retrieval over chunks and summaries
+dense_only,False,False,True,-,False,0.5455,0.5758,0.6667,0.697,0.3214,0.3929,0.5833,0.5884,0.6667,4,0.25,0.0625,228.76,319.8,879.27,,0.0,0.0,0.5893,vectors alone; needs a built store
+bm25_dense,True,False,True,score,False,0.5758,0.6667,0.7576,0.7576,0.3393,0.4464,0.6323,0.6323,0.7273,4,0.5,0.3125,363.64,621.31,1077.65,,0.0303,0.0,0.5893,"two legs, weighted normalised scores instead of RRF"
+bm25_dense_rrf,True,False,True,rrf,False,0.6061,0.6061,0.7273,0.7576,0.3571,0.4286,0.6333,0.6384,0.7273,4,0.25,0.0625,347.26,506.93,731.92,,0.0,0.0,0.5893,"same two legs, reciprocal rank fusion"
+bm25_dense_rrf_rerank,True,False,True,rrf,True,0.6364,0.697,0.8182,0.8182,0.375,0.4821,0.6869,0.6869,0.7879,4,0.75,0.5625,2225.79,4319.61,5519.38,,0.0,0.0,0.5893,the shipped configuration

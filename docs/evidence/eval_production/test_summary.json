@@ -1,0 +1,5 @@
+{
+  "pytest": "512 passed, 3 deselected (live_llm), 0 failures (152.76s)",
+  "frontend": "58/58 Vitest passed, 0 TS errors, 0 ESLint warnings, clean 16-page next build",
+  "playwright": "HTTP 200 across all desktop (1440x900) and mobile (390x844) routes; /docs OpenAPI proxy, /recommend/pdf E2E, tender RAG candidates, and UNKNOWN grade cap verified; 0 console/page errors or overflow"
+}

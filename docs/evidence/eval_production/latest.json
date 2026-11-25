@@ -1,0 +1,3872 @@
+{
+  "cases": 68,
+  "corpus": {
+    "standards": 1953,
+    "chunks": 24353
+  },
+  "retriever": "bm25+tfidf+dense -> cross-encoder:cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "top_k": 10,
+  "repeats": 1,
+  "provenance": {
+    "root": "D:\\Major",
+    "kind": "real corpus",
+    "is_fixture": false,
+    "marker": null,
+    "suspiciously_small": false,
+    "certifiable_as_production": true,
+    "standards": 1953,
+    "detail": {}
+  },
+  "coverage": {
+    "scored": 56,
+    "answerable": 33,
+    "unanswerable": 23,
+    "rejection": 12,
+    "rate": 0.5893,
+    "absent_from_corpus": [
+      "IS 10322",
+      "IS 12269",
+      "IS 1239",
+      "IS 12640",
+      "IS 13983",
+      "IS 1489",
+      "IS 1554",
+      "IS 1592",
+      "IS 1893",
+      "IS 2185",
+      "IS 2556",
+      "IS 302",
+      "IS 3025",
+      "IS 3370",
+      "IS 3646",
+      "IS 3854",
+      "IS 4031",
+      "IS 418",
+      "IS 432",
+      "IS 7098",
+      "IS 774",
+      "IS 8623",
+      "IS 875"
+    ],
+    "missing_standards": {
+      "IS 10322": [
+        "proc-luminaire"
+      ],
+      "IS 12269": [
+        "proc-cement-53"
+      ],
+      "IS 1239": [
+        "proc-steel-tubes-water"
+      ],
+      "IS 12640": [
+        "proc-rccb"
+      ],
+      "IS 13983": [
+        "proc-kitchen-sink"
+      ],
+      "IS 1489": [
+        "proc-ppc-flyash"
+      ],
+      "IS 1554": [
+        "proc-heavy-duty-cable"
+      ],
+      "IS 1592": [
+        "proc-ac-pressure-pipe"
+      ],
+      "IS 1893": [
+        "proc-seismic-design"
+      ],
+      "IS 2185": [
+        "proc-hollow-blocks"
+      ],
+      "IS 2556": [
+        "proc-wash-basin"
+      ],
+      "IS 302": [
+        "proc-appliance-safety"
+      ],
+      "IS 3025": [
+        "proc-water-test-methods"
+      ],
+      "IS 3370": [
+        "proc-water-tank"
+      ],
+      "IS 3646": [
+        "proc-interior-illumination"
+      ],
+      "IS 3854": [
+        "proc-switches"
+      ],
+      "IS 4031": [
+        "proc-cement-tests"
+      ],
+      "IS 418": [
+        "proc-lamp"
+      ],
+      "IS 432": [
+        "proc-mild-steel-bars"
+      ],
+      "IS 7098": [
+        "proc-xlpe-cable"
+      ],
+      "IS 774": [
+        "proc-flushing-cistern"
+      ],
+      "IS 8623": [
+        "proc-switchgear-assembly"
+      ],
+      "IS 875": [
+        "proc-loads"
+      ]
+    }
+  },
+  "hit_rate": {
+    "@1": 0.6364,
+    "@3": 0.697,
+    "@5": 0.8182,
+    "@10": 0.8182
+  },
+  "mrr": {
+    "@5": 0.6869,
+    "@10": 0.6869
+  },
+  "hit_rate_end_to_end": {
+    "@1": 0.375,
+    "@3": 0.4107,
+    "@5": 0.4821,
+    "@10": 0.4821
+  },
+  "mrr_end_to_end": {
+    "@5": 0.4048,
+    "@10": 0.4048
+  },
+  "edition_exact_rate": 0.7879,
+  "invalid_citation_rate_extractive": 0.0,
+  "citations": {
+    "answer_mode": "extractive",
+    "citations_total": 176,
+    "unresolvable": [],
+    "superseded_citations": []
+  },
+  "superseded_first_violation_rate": 0.0303,
+  "superseded_violations": [
+    {
+      "id": "proc-aggregates",
+      "editions": [
+        "IS 10070:1982"
+      ]
+    }
+  ],
+  "superseded_exposure_rate_recommend": 0.0,
+  "superseded_exposed": [],
+  "superseded_withheld": [],
+  "superseded_editions_retrieved": [
+    "IS 10070:1982"
+  ],
+  "rejection": {
+    "cases": 12,
+    "declined": 0,
+    "accuracy": 0.0,
+    "answered": [
+      {
+        "id": "neg-company-registration",
+        "query": "how do I register a private limited company in india",
+        "top": [
+          "IS 10047:2023",
+          "IS 269:2013",
+          "IS 10035:2023"
+        ],
+        "score": 0.0189
+      },
+      {
+        "id": "neg-restaurant",
+        "query": "best restaurants near me for dinner tonight",
+        "top": [
+          "IS 1005:1992",
+          "IS 10052 (Part 1):1999",
+          "IS 1000:2021"
+        ],
+        "score": 0.0203
+      },
+      {
+        "id": "neg-capital-city",
+        "query": "what is the capital of australia",
+        "top": [
+          "IS 800:2007",
+          "IS 13947 (Part 5 / Section 2):2004",
+          "IS 13947 (Part 5 / Section 2):2004"
+        ],
+        "score": 0.0189
+      },
+      {
+        "id": "neg-income-tax",
+        "query": "how do I file my income tax return online",
+        "top": [
+          "IS 1009:2023",
+          "IS 1009:1979",
+          "IS 1009:1979"
+        ],
+        "score": 0.0206
+      },
+      {
+        "id": "neg-cricket",
+        "query": "who won the 2011 cricket world cup final",
+        "top": [
+          "IS/IEC 62271-200:2011",
+          "IS 15298 (Part 1):2011",
+          "IS/IEC 60079-0:2011"
+        ],
+        "score": 0.0174
+      },
+      {
+        "id": "neg-flight-price",
+        "query": "how much does a flight to dubai cost in december",
+        "top": [
+          "IS 10049:1981",
+          "IS 10000 (Part 9):1980",
+          "IS 10041:1981"
+        ],
+        "score": 0.0167
+      },
+      {
+        "id": "neg-recipe",
+        "query": "recipe for butter chicken with cream",
+        "top": [
+          "IS 10029:1981",
+          "IS 1008:2004",
+          "IS 13688:1999"
+        ],
+        "score": 0.0388
+      },
+      {
+        "id": "neg-car-tyre",
+        "query": "how do I change a flat car tyre",
+        "top": [
+          "IS 15633:2005",
+          "IS 15633:2005",
+          "IS 15633:2005"
+        ],
+        "score": 0.018
+      },
+      {
+        "id": "neg-cold-symptoms",
+        "query": "what are the symptoms of a common cold",
+        "top": [
+          "IS 1077:1992",
+          "IS 513 (Part 1):2016",
+          "IS 6595 (Part 1):2002"
+        ],
+        "score": 0.0185
+      },
+      {
+        "id": "neg-cover-letter",
+        "query": "how do I write a cover letter for a job application",
+        "top": [
+          "IS 302 (Part 1):2008",
+          "IS 10096 (Part 3):2002",
+          "IS 101 (Part 5 / Section 2):1988"
+        ],
+        "score": 0.0189
+      },
+      {
+        "id": "neg-stock-market",
+        "query": "when does the stock market open on monday",
+        "top": [
+          "IS 10084 (Part 2):2014",
+          "IS 10065:1981",
+          "IS 10065:1981"
+        ],
+        "score": 0.0183
+      },
+      {
+        "id": "neg-puppy-training",
+        "query": "how do I train a puppy to sit",
+        "top": [
+          "IS 10046:1981",
+          "IS 10046:1981",
+          "IS 10046:1981"
+        ],
+        "score": 0.0226
+      }
+    ],
+    "max_top_score": 0.0388,
+    "min_positive_top_score": 0.0177,
+    "scores_separate": false
+  },
+  "latency_ms": {
+    "samples": 68,
+    "p50": 2279.79,
+    "p95": 4705.97,
+    "p99": 4939.44,
+    "mean": 2594.88,
+    "max": 5112.81
+  },
+  "rag_latency_ms": {
+    "samples": 56,
+    "p50": 2694.67,
+    "p95": 4625.18,
+    "p99": 5211.41
+  },
+  "stage_latency_ms": {
+    "query_processing": {
+      "samples": 68,
+      "p50": 0.678,
+      "p95": 1.263,
+      "p99": 1.757,
+      "mean": 0.756
+    },
+    "sparse": {
+      "samples": 68,
+      "p50": 134.3,
+      "p95": 299.205,
+      "p99": 361.99,
+      "mean": 149.849
+    },
+    "dense": {
+      "samples": 68,
+      "p50": 236.742,
+      "p95": 435.404,
+      "p99": 893.049,
+      "mean": 271.787
+    },
+    "fusion": {
+      "samples": 68,
+      "p50": 0.635,
+      "p95": 1.501,
+      "p99": 2.137,
+      "mean": 0.842
+    },
+    "rerank": {
+      "samples": 68,
+      "p50": 1905.149,
+      "p95": 4180.199,
+      "p99": 4552.52,
+      "mean": 2155.482
+    },
+    "total": {
+      "samples": 68,
+      "p50": 2279.44,
+      "p95": 4705.668,
+      "p99": 4939.113,
+      "mean": 2594.538
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "n": 11,
+      "hit@1": 0.8182,
+      "hit@5": 0.9091,
+      "mrr@5": 0.8409
+    },
+    "medium": {
+      "n": 18,
+      "hit@1": 0.5556,
+      "hit@5": 0.7778,
+      "mrr@5": 0.6204
+    },
+    "hard": {
+      "n": 4,
+      "hit@1": 0.5,
+      "hit@5": 0.75,
+      "mrr@5": 0.5625
+    }
+  },
+  "by_sector": {
+    "Electrical & Electronics": {
+      "n": 14,
+      "covered": 5,
+      "hit@1": 0.1429,
+      "hit@5": 0.2857,
+      "hit@5_covered": 0.8,
+      "mrr@5": 0.1786,
+      "exact_edition": 0.6,
+      "thin": false
+    },
+    "Cement & Concrete": {
+      "n": 13,
+      "covered": 10,
+      "hit@1": 0.4615,
+      "hit@5": 0.6923,
+      "hit@5_covered": 0.9,
+      "mrr@5": 0.5256,
+      "exact_edition": 0.9,
+      "thin": false
+    },
+    "Structural Steel": {
+      "n": 13,
+      "covered": 8,
+      "hit@1": 0.4615,
+      "hit@5": 0.5385,
+      "hit@5_covered": 0.875,
+      "mrr@5": 0.4872,
+      "exact_edition": 0.875,
+      "thin": false
+    },
+    "Water & Sanitation": {
+      "n": 10,
+      "covered": 8,
+      "hit@1": 0.5,
+      "hit@5": 0.5,
+      "hit@5_covered": 0.625,
+      "mrr@5": 0.5,
+      "exact_edition": 0.625,
+      "thin": false
+    },
+    "Masonry": {
+      "n": 3,
+      "covered": 2,
+      "hit@1": 0.6667,
+      "hit@5": 0.6667,
+      "hit@5_covered": 1.0,
+      "mrr@5": 0.6667,
+      "exact_edition": 1.0,
+      "thin": true
+    },
+    "Plumbing & Sanitation": {
+      "n": 3,
+      "covered": 0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@5_covered": 0.0,
+      "mrr@5": 0.0,
+      "exact_edition": 0.0,
+      "thin": true
+    }
+  },
+  "by_tag": {
+    "water": {
+      "n": 8,
+      "hit@10": 0.625
+    },
+    "cement": {
+      "n": 5,
+      "hit@10": 1.0
+    },
+    "steel": {
+      "n": 5,
+      "hit@10": 1.0
+    },
+    "electrical": {
+      "n": 5,
+      "hit@10": 0.8
+    },
+    "concrete": {
+      "n": 5,
+      "hit@10": 0.8
+    },
+    "structural": {
+      "n": 3,
+      "hit@10": 0.6666666666666666
+    },
+    "masonry": {
+      "n": 2,
+      "hit@10": 1.0
+    }
+  },
+  "misses": [
+    {
+      "id": "proc-pvc-soil-waste",
+      "query": "PVC pipe for soil and waste discharge from a building",
+      "expected": [
+        "IS 13488"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "water"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0415,
+      "rank": null,
+      "sector": "Water & Sanitation",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 13592:2013",
+        "IS 13592:2013",
+        "IS 13592:2013",
+        "IS 14735:1999",
+        "IS 14735:1999",
+        "IS 14735:1999",
+        "IS 1729:2002",
+        "IS 4985:2021",
+        "IS 4985:2021",
+        "IS 4985:2021"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2828.928,
+      "error": ""
+    },
+    {
+      "id": "proc-pvc-cable",
+      "query": "PVC insulated cable for domestic wiring up to 1100 volts",
+      "expected": [
+        "IS 694"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "electrical"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0185,
+      "rank": null,
+      "sector": "Electrical & Electronics",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 732:2019",
+        "IS 732:2019",
+        "IS 732:2019",
+        "IS/IEC 62271-200:2011",
+        "IS/IEC 62271-200:2011",
+        "IS/IEC 62271-200:2011",
+        "IS 1897:2008",
+        "IS 15549:2005",
+        "IS/IEC 60529:2001",
+        "IS 6392:1971"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2214.96,
+      "error": ""
+    },
+    {
+      "id": "proc-drinking-water",
+      "query": "what is safe to drink, permissible limits for drinking water quality",
+      "expected": [
+        "IS 10500"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "water"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0226,
+      "rank": null,
+      "sector": "Water & Sanitation",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 14543:2016",
+        "IS 10151:1982",
+        "IS 14543:2016",
+        "IS 14543:2016",
+        "IS 10146:1982",
+        "IS 10910:1984",
+        "IS 12252:1987",
+        "IS 10146:1982",
+        "IS 10910:1984",
+        "IS 12252:1987"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2267.777,
+      "error": ""
+    },
+    {
+      "id": "proc-borewell-salty",
+      "query": "my borewell water tastes salty and nobody knows what is safe to drink",
+      "expected": [
+        "IS 10500"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "water"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0216,
+      "rank": null,
+      "sector": "Water & Sanitation",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 14543:2016",
+        "IS 14543:2016",
+        "IS 14543:2016",
+        "IS 12252:1987",
+        "IS 10146:1982",
+        "IS 12252:1987",
+        "IS 10910:1984",
+        "IS 10910:1984",
+        "IS 10146:1982",
+        "IS 10151:1982"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 3800.202,
+      "error": ""
+    },
+    {
+      "id": "proc-admixture",
+      "query": "concrete admixture to improve workability",
+      "expected": [
+        "IS 9103"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "concrete"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0189,
+      "rank": null,
+      "sector": "Cement & Concrete",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 456:2000",
+        "IS 456:2000",
+        "IS 456:2000",
+        "IS 383:2016",
+        "IS 10262:2019",
+        "IS 1200 (Part 2):1974",
+        "IS 2645:2003",
+        "IS 4926:2003",
+        "IS 10262:2019",
+        "IS 516 (Part 1 / Sec 1):2021"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2028.951,
+      "error": ""
+    },
+    {
+      "id": "proc-steel-design",
+      "query": "design of a steel framed industrial shed, which code of practice",
+      "expected": [
+        "IS 800"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "structural"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0412,
+      "rank": null,
+      "sector": "Structural Steel",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 7317:1993",
+        "IS 3103:1989",
+        "IS 807:2006",
+        "IS 2751:1979",
+        "IS 2751:1979",
+        "IS 4326:1993",
+        "IS 1893 (Part 4):2015",
+        "IS 875 (Part 2):1987",
+        "IS 875 (Part 1):1987",
+        "IS 875 (Part 4):1987"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 3138.404,
+      "error": ""
+    }
+  ],
+  "per_case": [
+    {
+      "id": "proc-cement-highway",
+      "query": "I need to procure cement for a highway construction project",
+      "expected": [
+        "IS 269",
+        "IS 8112",
+        "IS 12269"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "cement"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0286,
+      "rank": 1,
+      "sector": "Cement & Concrete",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 8112:2013",
+        "IS 1489 (Part 1):1991",
+        "IS 8112:2013",
+        "IS 10086:2021",
+        "IS 8112:2013",
+        "IS 1489 (Part 1):1991",
+        "IS 5410:2013",
+        "IS 1489 (Part 1):1991",
+        "IS 3812 (Part 1):2013",
+        "IS 3466:1988"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2578.483,
+      "error": ""
+    },
+    {
+      "id": "proc-cement-33",
+      "query": "ordinary portland cement 33 grade",
+      "expected": [
+        "IS 269"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "cement"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0372,
+      "rank": 1,
+      "sector": "Cement & Concrete",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 269:2013",
+        "IS 269:2013",
+        "IS 269:2013",
+        "IS 8112:2013",
+        "IS 8112:2013",
+        "IS 8112:2013",
+        "IS 10086:2021",
+        "IS 10086:1982",
+        "IS 455:2015",
+        "IS 8042:2015"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2303.004,
+      "error": ""
+    },
+    {
+      "id": "proc-cement-53",
+      "query": "53 grade ordinary portland cement for high strength concrete",
+      "expected": [
+        "IS 12269"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "cement"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0189,
+      "rank": null,
+      "sector": "Cement & Concrete",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 8112:2013",
+        "IS 8112:2013",
+        "IS 269:2013",
+        "IS 269:2013",
+        "IS 269:2013",
+        "IS 8112:2013",
+        "IS 10086:2021",
+        "IS 8042:2015",
+        "IS 455:2015",
+        "IS 8041:1990"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2671.099,
+      "error": ""
+    },
+    {
+      "id": "proc-cement-43",
+      "query": "43 grade OPC for reinforced cement concrete work",
+      "expected": [
+        "IS 8112"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "cement"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0403,
+      "rank": 1,
+      "sector": "Cement & Concrete",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 8112:2013",
+        "IS 8112:2013",
+        "IS 8112:2013",
+        "IS 456:2000",
+        "IS 10086:2021",
+        "IS 269:2013",
+        "IS 456:2000",
+        "IS 457:1957",
+        "IS 10086:1982",
+        "IS 6073:1971"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2235.907,
+      "error": ""
+    },
+    {
+      "id": "proc-ppc-flyash",
+      "query": "portland pozzolana cement made with fly ash",
+      "expected": [
+        "IS 1489"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "cement"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0177,
+      "rank": null,
+      "sector": "Cement & Concrete",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 1489 (Part 1):1991",
+        "IS 1489 (Part 1):1991",
+        "IS 1489 (Part 1):1991",
+        "IS 3812 (Part 1):2013",
+        "IS 10049:1981",
+        "IS 8112:2013",
+        "IS 1489 (Part 2):2015",
+        "IS 10049:1981",
+        "IS 1489 (Part 2):2015",
+        "IS 3812 (Part 1):2013"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2222.423,
+      "error": ""
+    },
+    {
+      "id": "proc-slag-cement",
+      "query": "portland slag cement from a steel plant by-product",
+      "expected": [
+        "IS 455"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "cement"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0177,
+      "rank": 4,
+      "sector": "Cement & Concrete",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 12089:1987",
+        "IS 12089:1987",
+        "IS 12089:1987",
+        "IS 455:2015",
+        "IS 455:2015",
+        "IS 455:2015",
+        "IS 8112:2013",
+        "IS 8112:2013",
+        "IS 8112:2013",
+        "IS 10049:1981"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2423.502,
+      "error": ""
+    },
+    {
+      "id": "proc-masonry-cement",
+      "query": "masonry cement for plastering and brickwork",
+      "expected": [
+        "IS 3466"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "cement"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0183,
+      "rank": 3,
+      "sector": "Cement & Concrete",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": false,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 10067:1982",
+        "IS 10067:1982",
+        "IS 3466:1988",
+        "IS 10067:1982",
+        "IS 3466:1988",
+        "IS 3466:1988",
+        "IS 456:2000",
+        "IS 456:2000",
+        "IS 456:2000",
+        "IS 1200 (Part 3):1976"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 4854.051,
+      "error": ""
+    },
+    {
+      "id": "proc-tmt-bars",
+      "query": "TMT bars for RCC reinforcement",
+      "expected": [
+        "IS 1786"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "steel"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0185,
+      "rank": 1,
+      "sector": "Structural Steel",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 1786:2008",
+        "IS 1786:2008",
+        "IS 2502:1963",
+        "IS 2502:1963",
+        "IS 2502:1963",
+        "IS 1786:2008",
+        "IS 432 (Part 2):1982",
+        "IS 2090:1983",
+        "IS 10079:1982",
+        "IS 6073:1971"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 1812.226,
+      "error": ""
+    },
+    {
+      "id": "proc-deformed-bars",
+      "query": "high strength deformed steel bars and wires for concrete reinforcement",
+      "expected": [
+        "IS 1786"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "steel"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0185,
+      "rank": 1,
+      "sector": "Structural Steel",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 1786:2008",
+        "IS 1786:2008",
+        "IS 1786:2008",
+        "IS 432 (Part 2):1982",
+        "IS 432 (Part 2):1982",
+        "IS 1566:1982",
+        "IS 1566:1982",
+        "IS 10086:2021",
+        "IS 2090:1983",
+        "IS 2090:1983"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2100.311,
+      "error": ""
+    },
+    {
+      "id": "proc-mild-steel-bars",
+      "query": "mild steel bars for concrete reinforcement",
+      "expected": [
+        "IS 432"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "steel"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0183,
+      "rank": null,
+      "sector": "Structural Steel",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 432 (Part 1):1982",
+        "IS 432 (Part 1):1982",
+        "IS 432 (Part 1):1982",
+        "IS 432 (Part 2):1982",
+        "IS 432 (Part 2):1982",
+        "IS 1786:2008",
+        "IS 1786:2008",
+        "IS 1786:2008",
+        "IS 10019:1981",
+        "IS 2090:1983"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 1997.846,
+      "error": ""
+    },
+    {
+      "id": "proc-structural-steel-bridge",
+      "query": "structural steel plates and sections for a bridge girder",
+      "expected": [
+        "IS 2062"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "steel"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0339,
+      "rank": 3,
+      "sector": "Structural Steel",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": false,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 800:2007",
+        "IS 800:2007",
+        "IS 2062:2011",
+        "IS 2062:2011",
+        "IS 800:2007",
+        "IS 10096 (Part 1 / Section 1):1983",
+        "IS 2062:2011",
+        "IS 1161:2014",
+        "IS 4923:2017",
+        "IS 1161:2014"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 5112.808,
+      "error": ""
+    },
+    {
+      "id": "proc-steel-tubes-water",
+      "query": "steel tubes for a water supply line",
+      "expected": [
+        "IS 1239"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "steel"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0172,
+      "rank": null,
+      "sector": "Structural Steel",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 1239 (Part 1):2004",
+        "IS 1239 (Part 1):2004",
+        "IS 1161:2014",
+        "IS 1161:2014",
+        "IS 4984:2016",
+        "IS 4984:2016",
+        "IS 4984:2016",
+        "IS 12709:1994",
+        "IS 1161:2014",
+        "IS 9762:1994"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2322.768,
+      "error": ""
+    },
+    {
+      "id": "proc-steel-pipe-main",
+      "query": "large diameter steel pipe for a water transmission main",
+      "expected": [
+        "IS 3589"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "steel"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0408,
+      "rank": 1,
+      "sector": "Structural Steel",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 3589:2001",
+        "IS 3589:2001",
+        "IS 3589:2001",
+        "IS 8329:2000",
+        "IS 8329:2000",
+        "IS 14846:2000",
+        "IS 1536:2001",
+        "IS 6392:1971",
+        "IS 1536:2001",
+        "IS 1239 (Part 2):2011"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 4395.699,
+      "error": ""
+    },
+    {
+      "id": "proc-bricks",
+      "query": "common burnt clay building bricks for a load bearing wall",
+      "expected": [
+        "IS 1077"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "masonry"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0189,
+      "rank": 1,
+      "sector": "Masonry",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 1077:1992",
+        "IS 1077:1992",
+        "IS 1077:1992",
+        "IS 3495 (Parts 1 to 4):1992",
+        "IS 1642:1989",
+        "IS 1641:1988",
+        "IS 1641:1988",
+        "IS 1641:1988",
+        "IS 12835 (Part 1):1989",
+        "IS 8442:2008"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2064.616,
+      "error": ""
+    },
+    {
+      "id": "proc-hollow-blocks",
+      "query": "hollow concrete blocks for a masonry wall",
+      "expected": [
+        "IS 2185"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "masonry"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0371,
+      "rank": null,
+      "sector": "Masonry",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 2185 (Part 1):2005",
+        "IS 2185 (Part 1):2005",
+        "IS 2185 (Part 1):2005",
+        "IS 2185 (Part 2):1983",
+        "IS 2185 (Part 2):1983",
+        "IS 2185 (Part 2):1983",
+        "IS 2185 (Part 3):1984",
+        "IS 6073:1971",
+        "IS 4923:2017",
+        "IS 15658:2006"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2006.356,
+      "error": ""
+    },
+    {
+      "id": "proc-paver-blocks",
+      "query": "heavy duty concrete paver blocks for a container yard",
+      "expected": [
+        "IS 15658"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "masonry"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0226,
+      "rank": 1,
+      "sector": "Masonry",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 15658:2006",
+        "IS 15658:2006",
+        "IS 15658:2006",
+        "IS 2185 (Part 2):1983",
+        "IS 2185 (Part 3):1984",
+        "IS 12592:2002",
+        "IS 14268:2017",
+        "IS 2911 (Part 1 / Sec 1):2010",
+        "IS 2911 (Part 1 / Sec 2):2010",
+        "IS 10096 (Part 2):1983"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2230.432,
+      "error": ""
+    },
+    {
+      "id": "proc-upvc-pipe",
+      "query": "unplasticized PVC pipes for potable water supply",
+      "expected": [
+        "IS 4985"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "water"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0185,
+      "rank": 1,
+      "sector": "Water & Sanitation",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 4985:2021",
+        "IS 4985:2021",
+        "IS 4985:2021",
+        "IS 13592:2013",
+        "IS 13592:2013",
+        "IS 13592:2013",
+        "IS 14735:1999",
+        "IS 7634 (Part 2):2012",
+        "IS 12786:1989",
+        "IS 12786:1989"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 3132.751,
+      "error": ""
+    },
+    {
+      "id": "proc-hdpe-pipe",
+      "query": "flexible polyethylene pipe for a buried rural water supply main",
+      "expected": [
+        "IS 4984"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "water"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0183,
+      "rank": 1,
+      "sector": "Water & Sanitation",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 4984:2016",
+        "IS 4984:2016",
+        "IS 4984:2016",
+        "IS 4985:2021",
+        "IS 4985:2021",
+        "IS 9762:1994",
+        "IS 9762:1994",
+        "IS 14402:1996",
+        "IS 4985:2021",
+        "IS 60794 (Part 3/Sec 10):2016"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2394.673,
+      "error": ""
+    },
+    {
+      "id": "proc-pvc-soil-waste",
+      "query": "PVC pipe for soil and waste discharge from a building",
+      "expected": [
+        "IS 13488"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "water"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0415,
+      "rank": null,
+      "sector": "Water & Sanitation",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 13592:2013",
+        "IS 13592:2013",
+        "IS 13592:2013",
+        "IS 14735:1999",
+        "IS 14735:1999",
+        "IS 14735:1999",
+        "IS 1729:2002",
+        "IS 4985:2021",
+        "IS 4985:2021",
+        "IS 4985:2021"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2828.928,
+      "error": ""
+    },
+    {
+      "id": "proc-grp-pipe",
+      "query": "glass fibre reinforced plastic pipe for drinking water",
+      "expected": [
+        "IS 12709"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "water"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0415,
+      "rank": 1,
+      "sector": "Water & Sanitation",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 12709:1994",
+        "IS 12709:1994",
+        "IS 12709:1994",
+        "IS 14543:2016",
+        "IS 4985:2021",
+        "IS 4985:2021",
+        "IS 14543:2016",
+        "IS 14543:2016",
+        "IS 4985:2021",
+        "IS 4984:2016"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2118.314,
+      "error": ""
+    },
+    {
+      "id": "proc-ac-pressure-pipe",
+      "query": "asbestos cement pressure pipe for water mains",
+      "expected": [
+        "IS 1592"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "water"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0183,
+      "rank": null,
+      "sector": "Water & Sanitation",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 1536:2001",
+        "IS 1536:2001",
+        "IS 8329:2000",
+        "IS 8329:2000",
+        "IS 8329:2000",
+        "IS 1538:1993",
+        "IS 9523:2000",
+        "IS 9523:2000",
+        "IS 1536:2001",
+        "IS 4985:2021"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2352.057,
+      "error": ""
+    },
+    {
+      "id": "proc-precast-pipes",
+      "query": "precast concrete pipes for storm water drainage",
+      "expected": [
+        "IS 458"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "water"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0405,
+      "rank": 1,
+      "sector": "Water & Sanitation",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 458:2003",
+        "IS 458:2003",
+        "IS 458:2003",
+        "IS 15398:2003",
+        "IS 15658:2006",
+        "IS 16098 (Part 2):2013",
+        "IS 12709:1994",
+        "IS 16098 (Part 1):2013",
+        "IS 12592:2002",
+        "IS 15398:2003"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2921.884,
+      "error": ""
+    },
+    {
+      "id": "proc-rcc-hume-pipe",
+      "query": "reinforced cement concrete hume pipes for culverts",
+      "expected": [
+        "IS 458"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "water"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0185,
+      "rank": 1,
+      "sector": "Water & Sanitation",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 458:2003",
+        "IS 458:2003",
+        "IS 458:2003",
+        "IS 456:2000",
+        "IS 456:2000",
+        "IS 12709:1994",
+        "IS 456:2000",
+        "IS 10086:2021",
+        "IS 12709:1994",
+        "IS 12709:1994"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2339.732,
+      "error": ""
+    },
+    {
+      "id": "proc-pvc-cable",
+      "query": "PVC insulated cable for domestic wiring up to 1100 volts",
+      "expected": [
+        "IS 694"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "electrical"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0185,
+      "rank": null,
+      "sector": "Electrical & Electronics",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 732:2019",
+        "IS 732:2019",
+        "IS 732:2019",
+        "IS/IEC 62271-200:2011",
+        "IS/IEC 62271-200:2011",
+        "IS/IEC 62271-200:2011",
+        "IS 1897:2008",
+        "IS 15549:2005",
+        "IS/IEC 60529:2001",
+        "IS 6392:1971"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2214.96,
+      "error": ""
+    },
+    {
+      "id": "proc-heavy-duty-cable",
+      "query": "heavy duty PVC insulated cable for a factory distribution board",
+      "expected": [
+        "IS 1554"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "electrical"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0189,
+      "rank": null,
+      "sector": "Electrical & Electronics",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 1554 (Part 1):1988",
+        "IS 1554 (Part 2):1988",
+        "IS 1554 (Part 1):1988",
+        "IS 1554 (Part 2):1988",
+        "IS 1554 (Part 1):1988",
+        "IS 10028 (Part 1):1985",
+        "IS 8130:2013",
+        "IS 8130:2013",
+        "IS 8130:2013",
+        "IS 14255:1995"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2275.078,
+      "error": ""
+    },
+    {
+      "id": "proc-xlpe-cable",
+      "query": "XLPE insulated armoured cable for an 11 kV feeder",
+      "expected": [
+        "IS 7098"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "electrical"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0169,
+      "rank": null,
+      "sector": "Electrical & Electronics",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 7098 (Part 2):2011",
+        "IS 7098 (Part 2):2011",
+        "IS 7098 (Part 2):2011",
+        "IS 1554 (Part 2):1988",
+        "IS 1554 (Part 2):1988",
+        "IS 10028 (Part 1):1985",
+        "IS 8130:2013",
+        "IS 8130:2013",
+        "IS 8130:2013",
+        "IS 10028 (Part 1):1985"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2232.28,
+      "error": ""
+    },
+    {
+      "id": "proc-plug-socket",
+      "query": "6 ampere three pin plug and socket outlet for domestic use",
+      "expected": [
+        "IS 1293"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "electrical"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0185,
+      "rank": 1,
+      "sector": "Electrical & Electronics",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 1293:2005",
+        "IS 1293:2005",
+        "IS 1293:2005",
+        "IS 10026 (Part 3 / Section 6):1983",
+        "IS 101 (Part 6 / Section 5):1997",
+        "IS 10016 (Part 6):2000",
+        "IS 779:1994",
+        "IS 60947 (Part 3):2012",
+        "IS/IEC 62271-100:2008",
+        "IS/IEC 62271-200:2011"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2527.872,
+      "error": ""
+    },
+    {
+      "id": "proc-switches",
+      "query": "wall mounted switch for a domestic lighting circuit",
+      "expected": [
+        "IS 3854"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "electrical"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0183,
+      "rank": null,
+      "sector": "Electrical & Electronics",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 16102 (Part 1):2012",
+        "IS 16102 (Part 2):2012",
+        "IS 10027:2018",
+        "IS 10027:2000",
+        "IS 10027:2000",
+        "IS 10027:2000",
+        "IS 13947 (Part 5 / Section 2):2004",
+        "IS 10027:2018",
+        "IS/IEC 62271-200:2011",
+        "IS 10027:2018"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [
+        "IS 10027:2000",
+        "IS 10027:2000"
+      ],
+      "latency_ms": 2284.494,
+      "error": ""
+    },
+    {
+      "id": "proc-appliance-safety",
+      "query": "safety requirements for a household electric water heater",
+      "expected": [
+        "IS 302"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "electrical"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.034,
+      "rank": null,
+      "sector": "Electrical & Electronics",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 302 (Part 1):2008",
+        "IS 302 (Part 1):2008",
+        "IS 302 (Part 1):2008",
+        "IS 2082:1993",
+        "IS 2082:1993",
+        "IS 2082:1993",
+        "IS 9079:2002",
+        "IS 17550 (Part 1):2021",
+        "IS 9079:2018",
+        "IS 17550 (Part 1):2021"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2225.897,
+      "error": ""
+    },
+    {
+      "id": "proc-luminaire",
+      "query": "ceiling luminaire for an office lighting installation",
+      "expected": [
+        "IS 10322"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "electrical"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0177,
+      "rank": null,
+      "sector": "Electrical & Electronics",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 16102 (Part 2):2012",
+        "IS 10322 (Part 1):1982",
+        "IS 10322 (Part 1):1982",
+        "IS 10322 (Part 1):1982",
+        "IS 16103 (Part 1):2012",
+        "IS 16070:2013",
+        "IS 10322 (Part 5 / Section 5):2013",
+        "IS 10322 (Part 5 / Section 5):2013",
+        "IS 16070:2013",
+        "IS 374:2019"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2164.095,
+      "error": ""
+    },
+    {
+      "id": "proc-lamp",
+      "query": "tungsten filament general service electric lamp",
+      "expected": [
+        "IS 418"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "electrical"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0189,
+      "rank": null,
+      "sector": "Electrical & Electronics",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 2418 (Part 1):1977",
+        "IS 16102 (Part 2):2012",
+        "IS 16102 (Part 1):2012",
+        "IS 1554 (Part 1):1988",
+        "IS 16242 (Part 1):2014",
+        "IS 2026 (Part 1):2011",
+        "IS 12640 (Part 1):2008",
+        "IS 302 (Part 1):2008",
+        "IS 15298 (Part 2):2016"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 979.889,
+      "error": ""
+    },
+    {
+      "id": "proc-motor",
+      "query": "three phase squirrel cage induction motor for a pump house",
+      "expected": [
+        "IS 325"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "electrical"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0183,
+      "rank": 4,
+      "sector": "Electrical & Electronics",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 8472:1998",
+        "IS 8472:1998",
+        "IS 12615:2018",
+        "IS 325:1996",
+        "IS 12615:2018",
+        "IS 12615:2018",
+        "IS 325:1996",
+        "IS 325:1996",
+        "IS 10060:1981",
+        "IS 10060:1981"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2108.748,
+      "error": ""
+    },
+    {
+      "id": "proc-rccb",
+      "query": "we keep getting electric shocks from bathroom fittings and want a residual current circuit breaker",
+      "expected": [
+        "IS 12640"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "electrical"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0185,
+      "rank": null,
+      "sector": "Electrical & Electronics",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 12640 (Part 1):2008",
+        "IS 12640 (Part 1):2016",
+        "IS 12640 (Part 1):2008",
+        "IS 12640 (Part 2):2016",
+        "IS 12640 (Part 1):2016",
+        "IS 12640 (Part 2):2016",
+        "IS 12640 (Part 1):2008",
+        "IS/IEC 62271-100:2008",
+        "IS 10063:1982",
+        "IS 62271 (Part 100):2017"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2362.913,
+      "error": ""
+    },
+    {
+      "id": "proc-wiring-code",
+      "query": "electrical wiring installation for a new house, which code of practice applies",
+      "expected": [
+        "IS 732"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "electrical"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0411,
+      "rank": 1,
+      "sector": "Electrical & Electronics",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 732:2019",
+        "IS 732:1989",
+        "IS 732:1989",
+        "IS 732:1989",
+        "IS 732:2019",
+        "IS 10028 (Part 2):1981",
+        "IS 10060:2013",
+        "IS 10028 (Part 2):1981",
+        "IS 10028 (Part 1):1985",
+        "IS 10028 (Part 3):1981"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2175.468,
+      "error": ""
+    },
+    {
+      "id": "proc-switchgear-assembly",
+      "query": "factory assembled low voltage switchgear and controlgear assembly",
+      "expected": [
+        "IS 8623"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "electrical"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0226,
+      "rank": null,
+      "sector": "Electrical & Electronics",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS/IEC 60947-3:2012",
+        "IS 13947 (Part 5 / Section 2):2004",
+        "IS 13947 (Part 5 / Section 2):2004",
+        "IS 13947 (Part 5 / Section 2):2004",
+        "IS 60947 (Part 1):2004",
+        "IS/IEC 62271-200:2011",
+        "IS 60947 (Part 1):2004",
+        "IS/IEC 62271-200:2011",
+        "IS/IEC 60947-3:2012",
+        "IS 60947 (Part 1):2004"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 4751.764,
+      "error": ""
+    },
+    {
+      "id": "proc-interior-illumination",
+      "query": "lighting levels for an office, code of practice for interior illumination",
+      "expected": [
+        "IS 3646"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "electrical"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0185,
+      "rank": null,
+      "sector": "Electrical & Electronics",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 1944 (Part 1 and 2):1970",
+        "IS 1944 (Part 1 and 2):1970",
+        "IS 1944 (Part 1 and 2):1970",
+        "IS 16102 (Part 2):2012",
+        "IS 16102 (Part 2):2012",
+        "IS 16102 (Part 2):2012",
+        "IS 10322 (Part 5/Sec 3):2012",
+        "IS 337:1975",
+        "IS 133:2013",
+        "IS 5411 (Part 1):1974"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2080.715,
+      "error": ""
+    },
+    {
+      "id": "proc-single-phase-motor",
+      "query": "single phase induction motor for a domestic water pump",
+      "expected": [
+        "IS 996"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "electrical"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0223,
+      "rank": 4,
+      "sector": "Electrical & Electronics",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 12615:2018",
+        "IS 12615:2018",
+        "IS 12615:2018",
+        "IS 996:2009",
+        "IS 996:2009",
+        "IS 9079:2002",
+        "IS 325:1996",
+        "IS 325:1996",
+        "IS 996:2009",
+        "IS 10075:1981"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 1899.55,
+      "error": ""
+    },
+    {
+      "id": "proc-galvanised-sheets",
+      "query": "galvanised corrugated steel sheets for a factory roof",
+      "expected": [
+        "IS 277"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "steel"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0185,
+      "rank": 1,
+      "sector": "Structural Steel",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 277:2018",
+        "IS 277:2018",
+        "IS 277:2018",
+        "IS 15965:2012",
+        "IS 6911:2017",
+        "IS 737:2008",
+        "IS 4923:2017",
+        "IS 398 (Part 2):1996",
+        "IS 4923:2017",
+        "IS 4736:1986"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2116.708,
+      "error": ""
+    },
+    {
+      "id": "proc-drinking-water",
+      "query": "what is safe to drink, permissible limits for drinking water quality",
+      "expected": [
+        "IS 10500"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "water"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0226,
+      "rank": null,
+      "sector": "Water & Sanitation",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 14543:2016",
+        "IS 10151:1982",
+        "IS 14543:2016",
+        "IS 14543:2016",
+        "IS 10146:1982",
+        "IS 10910:1984",
+        "IS 12252:1987",
+        "IS 10146:1982",
+        "IS 10910:1984",
+        "IS 12252:1987"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2267.777,
+      "error": ""
+    },
+    {
+      "id": "proc-borewell-salty",
+      "query": "my borewell water tastes salty and nobody knows what is safe to drink",
+      "expected": [
+        "IS 10500"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "water"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0216,
+      "rank": null,
+      "sector": "Water & Sanitation",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 14543:2016",
+        "IS 14543:2016",
+        "IS 14543:2016",
+        "IS 12252:1987",
+        "IS 10146:1982",
+        "IS 12252:1987",
+        "IS 10910:1984",
+        "IS 10910:1984",
+        "IS 10146:1982",
+        "IS 10151:1982"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 3800.202,
+      "error": ""
+    },
+    {
+      "id": "proc-water-test-methods",
+      "query": "test methods for chloride and fluoride in a water sample",
+      "expected": [
+        "IS 3025"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "water"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0346,
+      "rank": null,
+      "sector": "Water & Sanitation",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 4985:2021",
+        "IS 3025 (Part 32):1988",
+        "IS 3025 (Part 32):1988",
+        "IS 101 (Part 6 / Section 1):1988",
+        "IS 3025 (Part 59):2023",
+        "IS 3025 (Part 32):1988",
+        "IS 15778:2007",
+        "IS 15778:2007",
+        "IS 4985:2021",
+        "IS 13592:2013"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2691.494,
+      "error": ""
+    },
+    {
+      "id": "proc-flushing-cistern",
+      "query": "flushing cistern for a water closet in a public toilet",
+      "expected": [
+        "IS 774"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "plumbing"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0383,
+      "rank": null,
+      "sector": "Plumbing & Sanitation",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 2556 (Part 2):2004",
+        "IS 2556 (Part 2):2004",
+        "IS 2556 (Part 2):2004",
+        "IS 14543:2016",
+        "IS 14543:2016",
+        "IS 14543:2016",
+        "IS 10037 (Part 2):1983",
+        "IS 1703:2000",
+        "IS 6518:1992",
+        "IS 5312 (Part 1):1984"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2273.123,
+      "error": ""
+    },
+    {
+      "id": "proc-wash-basin",
+      "query": "vitreous china wash basin for a hotel washroom",
+      "expected": [
+        "IS 2556"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "plumbing"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0412,
+      "rank": null,
+      "sector": "Plumbing & Sanitation",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 2556 (Part 4):2004",
+        "IS 2556 (Part 4):2004",
+        "IS 2556 (Part 4):2004",
+        "IS 2556 (Part 2):2004",
+        "IS 2556 (Part 2):2004",
+        "IS 2556 (Part 2):2004",
+        "IS 2556 (Part 3):2004",
+        "IS 2556 (Part 1):1994",
+        "IS 2556 (Part 1):1994",
+        "IS 2556 (Part 3):2004"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2359.226,
+      "error": ""
+    },
+    {
+      "id": "proc-kitchen-sink",
+      "query": "stainless steel kitchen sink for a household",
+      "expected": [
+        "IS 13983"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "plumbing"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0172,
+      "rank": null,
+      "sector": "Plumbing & Sanitation",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 6911:2017",
+        "IS 6603:2001",
+        "IS 1570 (Part 5):1985",
+        "IS 6603:2001",
+        "IS 6911:2017",
+        "IS 6911:2017",
+        "IS 1570 (Part 5):1985",
+        "IS 6603:2001",
+        "IS 3589:2001",
+        "IS 3589:2001"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 1904.858,
+      "error": ""
+    },
+    {
+      "id": "proc-concrete-code",
+      "query": "code of practice for plain and reinforced concrete",
+      "expected": [
+        "IS 456"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "concrete"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0183,
+      "rank": 1,
+      "sector": "Cement & Concrete",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 456:2000",
+        "IS 456:2000",
+        "IS 457:1957",
+        "IS 457:1957",
+        "IS 456:2000",
+        "IS 457:1957",
+        "IS 3370 (Part 2):2009",
+        "IS 13920:2016",
+        "IS 3370 (Part 2):2009",
+        "IS 13920:2016"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 4526.405,
+      "error": ""
+    },
+    {
+      "id": "proc-mix-design",
+      "query": "how do I work out the mix proportions for M30 concrete",
+      "expected": [
+        "IS 10262"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "concrete"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0348,
+      "rank": 4,
+      "sector": "Cement & Concrete",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 456:2000",
+        "IS 456:2000",
+        "IS 456:2000",
+        "IS 10262:2019",
+        "IS 10262:2019",
+        "IS 10049:1981",
+        "IS 10262:2019",
+        "IS 516:1959",
+        "IS 10049:1981",
+        "IS 1199:1959"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 4454.876,
+      "error": ""
+    },
+    {
+      "id": "proc-cement-tests",
+      "query": "how do I test cement for fineness and setting time",
+      "expected": [
+        "IS 4031"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "concrete"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0174,
+      "rank": null,
+      "sector": "Cement & Concrete",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 4031 (Part 1):1996",
+        "IS 4031 (Part 1):1996",
+        "IS 4031 (Part 1):1996",
+        "IS 101 (Part 3 / Section 5):1987",
+        "IS 13311 (Part 2):1992",
+        "IS 516 (Part 4):2021",
+        "IS 1199 (Part 2):2018",
+        "IS 1199 (Part 5):2018",
+        "IS 14959 (Part 2):2001",
+        "IS 14959 (Part 2):2001"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2308.726,
+      "error": ""
+    },
+    {
+      "id": "proc-aggregates",
+      "query": "coarse and fine aggregate grading requirements for concrete",
+      "expected": [
+        "IS 383"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "concrete"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0185,
+      "rank": 1,
+      "sector": "Cement & Concrete",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 383:2016",
+        "IS 383:2016",
+        "IS 383:2016",
+        "IS 10070:1982",
+        "IS 457:1957",
+        "IS 3370 (Part 1):2009",
+        "IS 10262:2019",
+        "IS 4926:2003",
+        "IS 3812 (Part 1):2013",
+        "IS 516 (Part 4):2021"
+      ],
+      "superseded_ahead": [
+        "IS 10070:1982"
+      ],
+      "superseded_seen": [
+        "IS 10070:1982"
+      ],
+      "latency_ms": 2230.615,
+      "error": ""
+    },
+    {
+      "id": "proc-seismic-design",
+      "query": "our building is in seismic zone IV, which standard governs the design",
+      "expected": [
+        "IS 1893"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "structural"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0385,
+      "rank": null,
+      "sector": "Structural Steel",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 4326:2013",
+        "IS 4326:2013",
+        "IS 4326:1993",
+        "IS 13920:2016",
+        "IS 4326:1993",
+        "IS 13920:2016",
+        "IS 4326:1993",
+        "IS 13920:2016",
+        "IS 875 (Part 2):1987",
+        "IS 1893 (Part 1):2016"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2252.319,
+      "error": ""
+    },
+    {
+      "id": "proc-ductile-detailing",
+      "query": "ductile detailing of reinforcement for a frame in a high seismic zone",
+      "expected": [
+        "IS 13920"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "structural"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0183,
+      "rank": 1,
+      "sector": "Structural Steel",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 13920:2016",
+        "IS 13920:2016",
+        "IS 13920:2016",
+        "IS 2751:1979",
+        "IS 2751:1979",
+        "IS 2751:1979",
+        "IS 1786:2008",
+        "IS 12592:2002",
+        "IS 1893 (Part 4):2015",
+        "IS 1893 (Part 1):2016"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2172.103,
+      "error": ""
+    },
+    {
+      "id": "proc-waterproofing",
+      "query": "integral waterproofing compound to add to terrace mortar",
+      "expected": [
+        "IS 2645"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "concrete"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0415,
+      "rank": 1,
+      "sector": "Cement & Concrete",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 2645:2003",
+        "IS 2645:2003",
+        "IS 2645:2003",
+        "IS 10067:1982",
+        "IS 10067:1982",
+        "IS 10080:1982",
+        "IS 10067:1982",
+        "IS 458:2003",
+        "IS 458:2003",
+        "IS 516 (Part 2/Sec 1):2020"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 3058.974,
+      "error": ""
+    },
+    {
+      "id": "proc-admixture",
+      "query": "concrete admixture to improve workability",
+      "expected": [
+        "IS 9103"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "concrete"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0189,
+      "rank": null,
+      "sector": "Cement & Concrete",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 456:2000",
+        "IS 456:2000",
+        "IS 456:2000",
+        "IS 383:2016",
+        "IS 10262:2019",
+        "IS 1200 (Part 2):1974",
+        "IS 2645:2003",
+        "IS 4926:2003",
+        "IS 10262:2019",
+        "IS 516 (Part 1 / Sec 1):2021"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2028.951,
+      "error": ""
+    },
+    {
+      "id": "proc-foundation-black-cotton",
+      "query": "foundation design for a building on expansive black cotton soil",
+      "expected": [
+        "IS 1904"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "structural"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0185,
+      "rank": 1,
+      "sector": "Structural Steel",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": true,
+      "hit": {
+        "@1": true,
+        "@3": true,
+        "@5": true,
+        "@10": true
+      },
+      "top": [
+        "IS 1904:2021",
+        "IS 1080:1985",
+        "IS 1080:1985",
+        "IS 10042:1981",
+        "IS 10042:1981",
+        "IS 10042:1981",
+        "IS 3629:1986",
+        "IS 4998:2015",
+        "IS 1641:1988",
+        "IS 1641:1988"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 1987.23,
+      "error": ""
+    },
+    {
+      "id": "proc-water-tank",
+      "query": "underground tank for storing 50000 litres of water, which concrete code applies",
+      "expected": [
+        "IS 3370"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "structural"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0226,
+      "rank": null,
+      "sector": "Structural Steel",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 3370 (Part 2):2009",
+        "IS 14543:2016",
+        "IS 3370 (Part 1):2009",
+        "IS 3370 (Part 1):2009",
+        "IS 3370 (Part 2):2009",
+        "IS 3370 (Part 1):2009",
+        "IS 3370 (Part 2):2009",
+        "IS 14543:2016",
+        "IS 3844:1989",
+        "IS 2065:1983"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2493.737,
+      "error": ""
+    },
+    {
+      "id": "proc-steel-design",
+      "query": "design of a steel framed industrial shed, which code of practice",
+      "expected": [
+        "IS 800"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "structural"
+      ],
+      "answerable": true,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0412,
+      "rank": null,
+      "sector": "Structural Steel",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 7317:1993",
+        "IS 3103:1989",
+        "IS 807:2006",
+        "IS 2751:1979",
+        "IS 2751:1979",
+        "IS 4326:1993",
+        "IS 1893 (Part 4):2015",
+        "IS 875 (Part 2):1987",
+        "IS 875 (Part 1):1987",
+        "IS 875 (Part 4):1987"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 3138.404,
+      "error": ""
+    },
+    {
+      "id": "proc-loads",
+      "query": "design loads including wind for a multi storey building",
+      "expected": [
+        "IS 875"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "structural"
+      ],
+      "answerable": false,
+      "rejection": false,
+      "declined": false,
+      "top_score": 0.0185,
+      "rank": null,
+      "sector": "Structural Steel",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 875 (Part 3):2015",
+        "IS 875 (Part 3):2015",
+        "IS 875 (Part 3):2015",
+        "IS 875 (Part 5):1987",
+        "IS 875 (Part 5):1987",
+        "IS 875 (Part 2):1987",
+        "IS 875 (Part 4):1987",
+        "IS 875 (Part 1):1987",
+        "IS 875 (Part 2):1987",
+        "IS 875 (Part 1):1987"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 1624.57,
+      "error": ""
+    },
+    {
+      "id": "neg-company-registration",
+      "query": "how do I register a private limited company in india",
+      "expected": [],
+      "difficulty": "out_of_scope",
+      "tags": [
+        "negative"
+      ],
+      "answerable": false,
+      "rejection": true,
+      "declined": false,
+      "top_score": 0.0189,
+      "rank": null,
+      "sector": "Out of scope",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 10047:2023",
+        "IS 269:2013",
+        "IS 10035:2023",
+        "IS 10086:2021",
+        "IS 10090:1982",
+        "IS 10086:2021",
+        "IS 10017:1981",
+        "IS 10077:1982",
+        "IS 8112:2013",
+        "IS 9457:2005"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2624.011,
+      "error": ""
+    },
+    {
+      "id": "neg-restaurant",
+      "query": "best restaurants near me for dinner tonight",
+      "expected": [],
+      "difficulty": "out_of_scope",
+      "tags": [
+        "negative"
+      ],
+      "answerable": false,
+      "rejection": true,
+      "declined": false,
+      "top_score": 0.0203,
+      "rank": null,
+      "sector": "Out of scope",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 1005:1992",
+        "IS 10052 (Part 1):1999",
+        "IS 1000:2021",
+        "IS 10052 (Part 1):1999",
+        "IS 1000:2021",
+        "IS 10052 (Part 2):1999",
+        "IS 10052 (Part 1):1999",
+        "IS 1009:2023",
+        "IS 1000:2021",
+        "IS 1009:1979"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2229.262,
+      "error": ""
+    },
+    {
+      "id": "neg-capital-city",
+      "query": "what is the capital of australia",
+      "expected": [],
+      "difficulty": "out_of_scope",
+      "tags": [
+        "negative"
+      ],
+      "answerable": false,
+      "rejection": true,
+      "declined": false,
+      "top_score": 0.0189,
+      "rank": null,
+      "sector": "Out of scope",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 800:2007",
+        "IS 13947 (Part 5 / Section 2):2004",
+        "IS 13947 (Part 5 / Section 2):2004",
+        "IS 13947 (Part 5 / Section 2):2004",
+        "IS 456:2000",
+        "IS 1536:2001",
+        "IS 1536:2001",
+        "IS 1536:2001",
+        "IS 10084 (Part 1):1982",
+        "IS 1007:1984"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2317.024,
+      "error": ""
+    },
+    {
+      "id": "neg-income-tax",
+      "query": "how do I file my income tax return online",
+      "expected": [],
+      "difficulty": "out_of_scope",
+      "tags": [
+        "negative"
+      ],
+      "answerable": false,
+      "rejection": true,
+      "declined": false,
+      "top_score": 0.0206,
+      "rank": null,
+      "sector": "Out of scope",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 1009:2023",
+        "IS 1009:1979",
+        "IS 1009:1979",
+        "IS 10016 (Part 1):1981",
+        "IS 5312 (Part 1):2020",
+        "IS 1009:1979",
+        "IS 5312 (Part 1):2020",
+        "IS 101 (Part 5 / Section 1):1988",
+        "IS 10028 (Part 3):1981",
+        "IS 3043:1987"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [
+        "IS 1009:1979",
+        "IS 1009:1979"
+      ],
+      "latency_ms": 2075.583,
+      "error": ""
+    },
+    {
+      "id": "neg-cricket",
+      "query": "who won the 2011 cricket world cup final",
+      "expected": [],
+      "difficulty": "out_of_scope",
+      "tags": [
+        "negative"
+      ],
+      "answerable": false,
+      "rejection": true,
+      "declined": false,
+      "top_score": 0.0174,
+      "rank": null,
+      "sector": "Out of scope",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS/IEC 62271-200:2011",
+        "IS 15298 (Part 1):2011",
+        "IS/IEC 60079-0:2011",
+        "IS 2026 (Part 5):2011",
+        "IS 10006:1981",
+        "IS/IEC 60079-0:2011",
+        "IS 1239 (Part 2):2011",
+        "IS 14272:2011",
+        "IS 10006:1981",
+        "IS 10006:1981"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 3614.309,
+      "error": ""
+    },
+    {
+      "id": "neg-flight-price",
+      "query": "how much does a flight to dubai cost in december",
+      "expected": [],
+      "difficulty": "out_of_scope",
+      "tags": [
+        "negative"
+      ],
+      "answerable": false,
+      "rejection": true,
+      "declined": false,
+      "top_score": 0.0167,
+      "rank": null,
+      "sector": "Out of scope",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 10049:1981",
+        "IS 10000 (Part 9):1980",
+        "IS 10041:1981",
+        "IS 10028 (Part 2):1981",
+        "IS 10000 (Part 4):1980",
+        "IS 10000 (Part 4):1980",
+        "IS 10000 (Part 4):1980",
+        "IS 10041:1981",
+        "IS 10041:1981",
+        "IS 10005:1994"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 4767.389,
+      "error": ""
+    },
+    {
+      "id": "neg-recipe",
+      "query": "recipe for butter chicken with cream",
+      "expected": [],
+      "difficulty": "out_of_scope",
+      "tags": [
+        "negative"
+      ],
+      "answerable": false,
+      "rejection": true,
+      "declined": false,
+      "top_score": 0.0388,
+      "rank": null,
+      "sector": "Out of scope",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 10029:1981",
+        "IS 1008:2004",
+        "IS 13688:1999",
+        "IS 1008:2004",
+        "IS 1008:2004",
+        "IS 13688:1999",
+        "IS 13688:1999",
+        "IS 1005:1992",
+        "IS 1005:1992",
+        "IS 1005:1992"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2417.845,
+      "error": ""
+    },
+    {
+      "id": "neg-car-tyre",
+      "query": "how do I change a flat car tyre",
+      "expected": [],
+      "difficulty": "out_of_scope",
+      "tags": [
+        "negative"
+      ],
+      "answerable": false,
+      "rejection": true,
+      "declined": false,
+      "top_score": 0.018,
+      "rank": null,
+      "sector": "Out of scope",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 15633:2005",
+        "IS 15633:2005",
+        "IS 15633:2005",
+        "IS 10099:1982",
+        "IS 10099:1982",
+        "IS 2835:1987",
+        "IS 10099:1982",
+        "IS 456:2000",
+        "IS 456:2000",
+        "IS 456:2000"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 4620.937,
+      "error": ""
+    },
+    {
+      "id": "neg-cold-symptoms",
+      "query": "what are the symptoms of a common cold",
+      "expected": [],
+      "difficulty": "out_of_scope",
+      "tags": [
+        "negative"
+      ],
+      "answerable": false,
+      "rejection": true,
+      "declined": false,
+      "top_score": 0.0185,
+      "rank": null,
+      "sector": "Out of scope",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 1077:1992",
+        "IS 513 (Part 1):2016",
+        "IS 6595 (Part 1):2002",
+        "IS 9079:2002",
+        "IS 2556 (Part 1):1994",
+        "IS 513 (Part 1):2016",
+        "IS 15801:2008",
+        "IS 302 (Part 1):2008",
+        "IS 302 (Part 1):2008",
+        "IS 8472:1998"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 1902.888,
+      "error": ""
+    },
+    {
+      "id": "neg-cover-letter",
+      "query": "how do I write a cover letter for a job application",
+      "expected": [],
+      "difficulty": "out_of_scope",
+      "tags": [
+        "negative"
+      ],
+      "answerable": false,
+      "rejection": true,
+      "declined": false,
+      "top_score": 0.0189,
+      "rank": null,
+      "sector": "Out of scope",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 302 (Part 1):2008",
+        "IS 10096 (Part 3):2002",
+        "IS 101 (Part 5 / Section 2):1988",
+        "IS 1293:2005",
+        "IS 1642:1989",
+        "IS 1642:1989",
+        "IS 1003 (Part 2):1994",
+        "IS 10069:1992",
+        "IS 10070:1982",
+        "IS 1642:1989"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2026.362,
+      "error": ""
+    },
+    {
+      "id": "neg-stock-market",
+      "query": "when does the stock market open on monday",
+      "expected": [],
+      "difficulty": "out_of_scope",
+      "tags": [
+        "negative"
+      ],
+      "answerable": false,
+      "rejection": true,
+      "declined": false,
+      "top_score": 0.0183,
+      "rank": null,
+      "sector": "Out of scope",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 10084 (Part 2):2014",
+        "IS 10065:1981",
+        "IS 10065:1981",
+        "IS 10095:1982",
+        "IS 10095:1982",
+        "IS 10084 (Part 2):2014",
+        "IS 10084 (Part 2):2014",
+        "IS 10065:1981",
+        "IS 1570 (Part 2):1979",
+        "IS 6151 (Part 1):1971"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2318.396,
+      "error": ""
+    },
+    {
+      "id": "neg-puppy-training",
+      "query": "how do I train a puppy to sit",
+      "expected": [],
+      "difficulty": "out_of_scope",
+      "tags": [
+        "negative"
+      ],
+      "answerable": false,
+      "rejection": true,
+      "declined": false,
+      "top_score": 0.0226,
+      "rank": null,
+      "sector": "Out of scope",
+      "timings_ms": {},
+      "superseded_recommended": [],
+      "superseded_withheld": [],
+      "edition_exact": false,
+      "hit": {
+        "@1": false,
+        "@3": false,
+        "@5": false,
+        "@10": false
+      },
+      "top": [
+        "IS 10046:1981",
+        "IS 10046:1981",
+        "IS 10046:1981",
+        "IS 10028 (Part 2):1981",
+        "IS 10028 (Part 2):1981",
+        "IS 10028 (Part 3):1981",
+        "IS 10028 (Part 2):1981",
+        "IS 10012:1981",
+        "IS 10096 (Part 3):2002",
+        "IS 10096 (Part 2):1983"
+      ],
+      "superseded_ahead": [],
+      "superseded_seen": [],
+      "latency_ms": 2144.177,
+      "error": ""
+    }
+  ],
+  "notes": [
+    "first search excluded from latency as a warm-up",
+    "cases file: D:\\Major\\bis_scraper\\eval\\retrieval_cases.jsonl"
+  ],
+  "baseline": null,
+  "generated_at": "2026-11-29T21:42:22.509891+00:00",
+  "cases_file": "D:\\Major\\bis_scraper\\eval\\retrieval_cases.jsonl",
+  "ablation": [
+    {
+      "config": "tfidf_only",
+      "bm25": false,
+      "tfidf": true,
+      "dense": false,
+      "fusion": "-",
+      "rerank": false,
+      "hit@1": 0.0,
+      "hit@3": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "hit@1_end_to_end": 0.0,
+      "hit@5_end_to_end": 0.0,
+      "mrr@5": 0.0,
+      "mrr@10": 0.0,
+      "exact_edition": 0.0,
+      "hard_n": 4,
+      "hard_hit@5": 0.0,
+      "hard_mrr@5": 0.0,
+      "latency_p50_ms": 1.21,
+      "latency_p95_ms": 3.31,
+      "latency_p99_ms": 4.06,
+      "rag_p95_ms": "",
+      "superseded_first": 0.0303,
+      "superseded_exposure": 0.0,
+      "coverage": 0.5893,
+      "note": "the pre-existing bis_data index, no BM25, no vectors"
+    },
+    {
+      "config": "bm25_only",
+      "bm25": true,
+      "tfidf": false,
+      "dense": false,
+      "fusion": "-",
+      "rerank": false,
+      "hit@1": 0.5758,
+      "hit@3": 0.697,
+      "hit@5": 0.7273,
+      "hit@10": 0.8182,
+      "hit@1_end_to_end": 0.3393,
+      "hit@5_end_to_end": 0.4286,
+      "mrr@5": 0.6389,
+      "mrr@10": 0.65,
+      "exact_edition": 0.7879,
+      "hard_n": 4,
+      "hard_hit@5": 0.75,
+      "hard_mrr@5": 0.625,
+      "latency_p50_ms": 120.21,
+      "latency_p95_ms": 281.87,
+      "latency_p99_ms": 364.81,
+      "rag_p95_ms": "",
+      "superseded_first": 0.0,
+      "superseded_exposure": 0.0,
+      "coverage": 0.5893,
+      "note": "sparse retrieval over chunks and summaries"
+    },
+    {
+      "config": "dense_only",
+      "bm25": false,
+      "tfidf": false,
+      "dense": true,
+      "fusion": "-",
+      "rerank": false,
+      "hit@1": 0.5455,
+      "hit@3": 0.5758,
+      "hit@5": 0.6667,
+      "hit@10": 0.697,
+      "hit@1_end_to_end": 0.3214,
+      "hit@5_end_to_end": 0.3929,
+      "mrr@5": 0.5833,
+      "mrr@10": 0.5884,
+      "exact_edition": 0.6667,
+      "hard_n": 4,
+      "hard_hit@5": 0.25,
+      "hard_mrr@5": 0.0625,
+      "latency_p50_ms": 228.76,
+      "latency_p95_ms": 319.8,
+      "latency_p99_ms": 879.27,
+      "rag_p95_ms": "",
+      "superseded_first": 0.0,
+      "superseded_exposure": 0.0,
+      "coverage": 0.5893,
+      "note": "vectors alone; needs a built store"
+    },
+    {
+      "config": "bm25_dense",
+      "bm25": true,
+      "tfidf": false,
+      "dense": true,
+      "fusion": "score",
+      "rerank": false,
+      "hit@1": 0.5758,
+      "hit@3": 0.6667,
+      "hit@5": 0.7576,
+      "hit@10": 0.7576,
+      "hit@1_end_to_end": 0.3393,
+      "hit@5_end_to_end": 0.4464,
+      "mrr@5": 0.6323,
+      "mrr@10": 0.6323,
+      "exact_edition": 0.7273,
+      "hard_n": 4,
+      "hard_hit@5": 0.5,
+      "hard_mrr@5": 0.3125,
+      "latency_p50_ms": 363.64,
+      "latency_p95_ms": 621.31,
+      "latency_p99_ms": 1077.65,
+      "rag_p95_ms": "",
+      "superseded_first": 0.0303,
+      "superseded_exposure": 0.0,
+      "coverage": 0.5893,
+      "note": "two legs, weighted normalised scores instead of RRF"
+    },
+    {
+      "config": "bm25_dense_rrf",
+      "bm25": true,
+      "tfidf": false,
+      "dense": true,
+      "fusion": "rrf",
+      "rerank": false,
+      "hit@1": 0.6061,
+      "hit@3": 0.6061,
+      "hit@5": 0.7273,
+      "hit@10": 0.7576,
+      "hit@1_end_to_end": 0.3571,
+      "hit@5_end_to_end": 0.4286,
+      "mrr@5": 0.6333,
+      "mrr@10": 0.6384,
+      "exact_edition": 0.7273,
+      "hard_n": 4,
+      "hard_hit@5": 0.25,
+      "hard_mrr@5": 0.0625,
+      "latency_p50_ms": 347.26,
+      "latency_p95_ms": 506.93,
+      "latency_p99_ms": 731.92,
+      "rag_p95_ms": "",
+      "superseded_first": 0.0,
+      "superseded_exposure": 0.0,
+      "coverage": 0.5893,
+      "note": "same two legs, reciprocal rank fusion"
+    },
+    {
+      "config": "bm25_dense_rrf_rerank",
+      "bm25": true,
+      "tfidf": false,
+      "dense": true,
+      "fusion": "rrf",
+      "rerank": true,
+      "hit@1": 0.6364,
+      "hit@3": 0.697,
+      "hit@5": 0.8182,
+      "hit@10": 0.8182,
+      "hit@1_end_to_end": 0.375,
+      "hit@5_end_to_end": 0.4821,
+      "mrr@5": 0.6869,
+      "mrr@10": 0.6869,
+      "exact_edition": 0.7879,
+      "hard_n": 4,
+      "hard_hit@5": 0.75,
+      "hard_mrr@5": 0.5625,
+      "latency_p50_ms": 2225.79,
+      "latency_p95_ms": 4319.61,
+      "latency_p99_ms": 5519.38,
+      "rag_p95_ms": "",
+      "superseded_first": 0.0,
+      "superseded_exposure": 0.0,
+      "coverage": 0.5893,
+      "note": "the shipped configuration"
+    }
+  ],
+  "ablation_configs": [
+    {
+      "name": "tfidf_only",
+      "use_bm25": false,
+      "use_tfidf": true,
+      "use_dense": false,
+      "fusion": "rrf",
+      "rerank": false,
+      "note": "the pre-existing bis_data index, no BM25, no vectors"
+    },
+    {
+      "name": "bm25_only",
+      "use_bm25": true,
+      "use_tfidf": false,
+      "use_dense": false,
+      "fusion": "rrf",
+      "rerank": false,
+      "note": "sparse retrieval over chunks and summaries"
+    },
+    {
+      "name": "dense_only",
+      "use_bm25": false,
+      "use_tfidf": false,
+      "use_dense": true,
+      "fusion": "rrf",
+      "rerank": false,
+      "note": "vectors alone; needs a built store"
+    },
+    {
+      "name": "bm25_dense",
+      "use_bm25": true,
+      "use_tfidf": false,
+      "use_dense": true,
+      "fusion": "score",
+      "rerank": false,
+      "note": "two legs, weighted normalised scores instead of RRF"
+    },
+    {
+      "name": "bm25_dense_rrf",
+      "use_bm25": true,
+      "use_tfidf": false,
+      "use_dense": true,
+      "fusion": "rrf",
+      "rerank": false,
+      "note": "same two legs, reciprocal rank fusion"
+    },
+    {
+      "name": "bm25_dense_rrf_rerank",
+      "use_bm25": true,
+      "use_tfidf": false,
+      "use_dense": true,
+      "fusion": "rrf",
+      "rerank": true,
+      "note": "the shipped configuration"
+    }
+  ]
+}
