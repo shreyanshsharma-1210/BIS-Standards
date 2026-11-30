@@ -1,0 +1,57 @@
+sequenceDiagram
+    autonumber
+    actor User as Procurement Officer
+    participant UI as Next.js Web Portal
+    participant API as FastAPI Router
+    participant QP as QueryProcessor & DocumentReader
+    participant HS as HybridSearch (BM25+TF-IDF+BGE)
+    participant RAG as RAGPipeline & Generator
+    participant CE as ComplianceChecker / TenderEngine
+    participant REP as DOCX / PDF ReportBuilder
+
+    %% Flow A: Hybrid Standards Recommendation & Export
+    rect rgb(244, 246, 249)
+    note right of User: Workflow A: Product Specification Search & AI Recommendation
+    User->>UI: Enter query / specification on /search
+    UI->>API: POST /api/v1/recommend (query, top_k)
+    API->>RAG: answer(question, top_k)
+    RAG->>QP: process(question)
+    QP-->>RAG: ProcessedQuery (intent, entities, filters)
+    RAG->>HS: search(ProcessedQuery)
+    par Multi-Channel Retrieval
+        HS->>HS: _bm25() & _tfidf()
+    and Dense Vector Retrieval
+        HS->>HS: _dense() via ChromaDB (BGE-base-en-v1.5)
+    end
+    HS->>HS: _fuse() via RRF & CrossEncoderReranker
+    HS->>HS: _annotate_supersession()
+    HS-->>RAG: SearchResponse (ranked results + warnings)
+    alt LLM Provider Configured (Groq / Ollama)
+        RAG->>RAG: OpenAICompatibleGenerator.complete()
+    else Offline / Fallback Mode
+        RAG->>RAG: ExtractiveGenerator.complete()
+    end
+    RAG->>RAG: Validate citations against indexed chunk IDs
+    RAG-->>API: RAGAnswer (citations, unsupported_citations, structured report)
+    API-->>UI: RecommendResponseOut JSON
+    UI-->>User: Render AnswerPanel & StandardCards
+    User->>UI: Click Download PDF / DOCX
+    UI->>API: POST /api/v1/report/pdf
+    API->>REP: build_report_pdf(data)
+    REP-->>UI: Binary PDF stream with academic disclaimer
+    end
+
+    %% Flow B: Tender Document Upload & Compliance Matrix
+    rect rgb(248, 250, 252)
+    note right of User: Workflow B: Tender Analysis & Deterministic Compliance
+    User->>UI: Upload Tender PDF/DOCX or paste clauses on /upload
+    UI->>API: POST /api/v1/tender/analyze/file
+    API->>QP: read_document() & extract_tender_requirements()
+    QP-->>API: TenderExtractionResult (clauses, requirements)
+    API->>CE: TenderComplianceEngine.analyze(tender, product, sector)
+    CE->>CE: Lookup QCODatabase (44 audit states) & check supersession
+    CE->>CE: Unit-normalized parameter comparison (UNKNOWN != PASS)
+    CE-->>API: TenderComplianceMatrixOut (grade, score, risks)
+    API-->>UI: TenderAnalysisResponseOut JSON
+    UI-->>User: Render TenderMatrixView & save to Session Register
+    end

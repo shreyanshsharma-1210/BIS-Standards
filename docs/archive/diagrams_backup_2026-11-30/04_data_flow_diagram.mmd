@@ -1,0 +1,58 @@
+flowchart TB
+    %% External Sources & Users
+    EXT_CORPUS["External Source Data\n(Curated BIS Records + Standards Texts)"]
+    EXT_QCO["External QCO Table\n(qco_verified_database.json)"]
+    EXT_USER["Procurement Officer /\nTender Document (PDF/DOCX/TXT)"]
+    EXT_LLM["Optional LLM API\n(Groq / OpenAI-compatible)"]
+
+    %% Data Stores
+    D1[("D1: Standards Metadata\nmerged_standards.json & knowledge_base.json\n(1,000 canonical / 16 divisions)")]
+    D2[("D2: Retrieval Indexes\nchunked_documents.jsonl & ChromaDB Vectors\n(24,353 active chunks / 24,371 BGE vectors)")]
+    D3[("D3: Verified QCO Store\n44 audited QCO entries\n(VERIFIED / NOT_APPLICABLE / etc.)")]
+    D4[("D4: Feedback Log\nfeedback.jsonl")]
+
+    %% Processes
+    P1(["P1: Ingestion & Index Loader\nBisData + BM25Index + ChromaVectorStore"])
+    P2(["P2: Query & Document Parser\nQueryProcessor + document_reader + tender_extractor"])
+    P3(["P3: Hybrid Search & RRF Fusion\nBM25 + TF-IDF + BGE Dense + Reranker"])
+    P4(["P4: Deterministic Compliance Engine\nUnit Normalizer + Supersession + QCO Check"])
+    P5(["P5: Advisory & Report Exporter\nRAGPipeline + report_builder + tender_report_builder"])
+
+    %% Output Sinks
+    OUT_UI(["Next.js Web Portal Views\n(/search, /compliance, /upload, /standards, /dashboard)"])
+    OUT_REP(["Formatted Reports\n(DOCX / PDF / CSV / HTML Gap Report)"])
+
+    EXT_CORPUS -->|"Schema validation"| P1
+    EXT_QCO -->|"Audit state load"| D3
+    P1 --> D1
+    P1 --> D2
+
+    EXT_USER -->|"Query string / File upload"| P2
+    P2 -->|"Parsed query & IS codes"| P3
+    P2 -->|"Clauses & numeric requirements"| P4
+
+    D1 -->|"Standard metadata & supersessions"| P3
+    D2 -->|"Lexical & vector candidates"| P3
+    P3 -->|"Ranked evidence passages"| P5
+
+    D1 -->|"Supersession & standard scope"| P4
+    D3 -->|"QCO evidence state"| P4
+    P4 -->|"ComplianceReport / TenderComplianceMatrix"| P5
+    P4 -->|"Direct compliance JSON"| OUT_UI
+
+    EXT_LLM -.->|"Optional grounded text"| P5
+    P5 -->|"Verified citations & summary"| OUT_UI
+    P5 -->|"DOCX / PDF byte streams"| OUT_REP
+
+    EXT_USER -->|"Helpful / unverified feedback"| D4
+    D1 -->|"Deduplicated standards feed"| OUT_UI
+
+    classDef ext fill:#0F3561,stroke:#0D213B,color:#FFFFFF;
+    classDef store fill:#FFF7ED,stroke:#C25900,stroke-width:1.5px,color:#0F172A;
+    classDef proc fill:#FFFFFF,stroke:#1C418E,stroke-width:1.5px,color:#0F172A;
+    classDef out fill:#ECFDF5,stroke:#116B2D,stroke-width:1.5px,color:#0F172A;
+
+    class EXT_CORPUS,EXT_QCO,EXT_USER,EXT_LLM ext;
+    class D1,D2,D3,D4 store;
+    class P1,P2,P3,P4,P5 proc;
+    class OUT_UI,OUT_REP out;

@@ -1,0 +1,62 @@
+stateDiagram-v2
+    direction TB
+    [*] --> Startup_Readiness
+
+    state "1. Engine Startup & Runtime Lifecycle" as Startup_Readiness {
+        [*] --> Loading_Corpus
+        Loading_Corpus : Load BisData JSON/JSONL & Schema Validation
+        Loading_Corpus --> Indexing_Stores : 1,000 Canonical / 24,353 Chunks Loaded
+        Indexing_Stores : Build BM25Index & Mount ChromaDB VectorStore
+        Indexing_Stores --> Ready_Full_Hybrid : BGE Dense + Cross-Encoder Active
+        Indexing_Stores --> Degraded_Lexical_Fallback : Dense / External LLM Unavailable
+    }
+
+    Startup_Readiness --> Request_Lifecycle : Service Listening (FastAPI /api/v1/*)
+
+    state "2. Procurement Request Execution Lifecycle" as Request_Lifecycle {
+        [*] --> Idle
+        Idle --> Input_Received : Query / Product Spec / PDF, DOCX, TXT Upload
+        Input_Received --> Validating : Pydantic, MIME & 10 MB Limit Check
+        Validating --> Rejected_HTTP422 : Empty / Executable / Scanned PDF (No Text)
+        Rejected_HTTP422 --> [*]
+        Validating --> Extracting_Document : Validated Document Upload
+        Validating --> Preprocessing : Validated JSON Query or Product Specs
+        Extracting_Document --> Preprocessing : Text Extracted + IS Codes Parsed
+        Preprocessing --> Retrieving : QueryProcessor Intent & Edition Detection
+        Retrieving --> Reranking : BM25 + TF-IDF + BGE Dense + RRF Fusion (k=60)
+        Reranking --> Generating_Advisory : Search / Recommend / Recommend-PDF
+        Reranking --> Evaluating_Compliance : Compliance Check / Tender Analyzer
+        Generating_Advisory --> Extractive_Fallback : Cloud LLM Disabled or Unavailable
+        Extractive_Fallback --> Results_Ready : Quoted Corpus Excerpts Verified
+        Generating_Advisory --> Results_Ready : Grounding Auditor Verified Citations
+        Evaluating_Compliance --> Results_Ready : SI-Unit Check + QCO Lookup Complete
+        Results_Ready --> Report_Generating : Export DOCX / PDF / HTML / CSV
+        Report_Generating --> Completed : Report Artifact Streamed
+        Results_Ready --> Completed : Interactive Portal Response Rendered
+        Completed --> [*]
+    }
+
+    Evaluating_Compliance --> Parameter_State : Per-Requirement Check
+    Evaluating_Compliance --> QCO_Audit_State : Standard Regulatory Mandate
+
+    state "3. Deterministic Parameter Evaluation State" as Parameter_State {
+        [*] --> Extracted
+        Extracted --> Unit_Normalized : Convert Units to Base SI
+        Extracted --> Not_Applicable_Scope : Cross-Domain / Out of Scope
+        Unit_Normalized --> Threshold_Compare : Applicable Clause Limit Found
+        Unit_Normalized --> UNKNOWN : Missing Limit or Ambiguity
+        Threshold_Compare --> PASS : Within Allowed Standard Bound
+        Threshold_Compare --> FAIL : Exceeds Limit (Caps Grade NON-COMPLIANT)
+        UNKNOWN --> Manual_Review_Cap : Never Promoted to PASS (Caps Grade)
+        Not_Applicable_Scope --> NOT_APPLICABLE
+    }
+
+    state "4. QCO Evidence Verification State" as QCO_Audit_State {
+        [*] --> Standard_Resolved
+        Standard_Resolved --> VERIFIED : Active Official QCO Gazette Mapping
+        Standard_Resolved --> NOT_APPLICABLE_QCO : Confirmed Voluntary Standard
+        Standard_Resolved --> SUPERSEDED_OR_CHANGED : Superseded QCO Standard
+        Standard_Resolved --> AMBIGUOUS : Conditional Scope Requiring Review
+        Standard_Resolved --> NOT_FOUND : Absent from 44-Entry Audited QCO Table
+        Standard_Resolved --> SEED_UNVERIFIED : Preliminary Unverified Entry (Caps Grade)
+    }

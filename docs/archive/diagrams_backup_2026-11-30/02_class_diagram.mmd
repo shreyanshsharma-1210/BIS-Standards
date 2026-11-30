@@ -1,0 +1,148 @@
+classDiagram
+    class AppServices {
+        +Settings settings
+        +BisData data
+        +HybridSearch search
+        +RAGPipeline pipeline
+        +ComplianceChecker checker
+        +load() None
+        +require_data() BisData
+        +require_search() HybridSearch
+        +require_pipeline() RAGPipeline
+        +require_checker() ComplianceChecker
+        +health() dict
+    }
+
+    class BisData {
+        +Path root
+        +standards() list~Standard~
+        +chunks() list~Chunk~
+        +resolve_designation(text) Optional~Standard~
+        +supersession(canonical) Optional~Supersession~
+        +tfidf_index() Optional~SearchIndex~
+        +divisions() list~str~
+        +summary() dict
+    }
+
+    class Standard {
+        +str designation
+        +str canonical
+        +str title
+        +str division
+        +str committee
+        +int year
+        +bool is_current
+        +str superseded_by
+        +bool is_compulsory
+    }
+
+    class Chunk {
+        +str chunk_id
+        +str standard_id
+        +str designation
+        +str text
+        +int year
+        +bool is_current
+    }
+
+    class HybridSearch {
+        +RetrievalConfig config
+        +BM25Index chunk_index
+        +BM25Index standard_index
+        +search(query, top_k, domain) SearchResponse
+        +_bm25(level, q, k) list~Candidate~
+        +_tfidf(q, k) list~Candidate~
+        +_dense(level, q, k) list~Candidate~
+        +_fuse(candidate_lists) list~SearchResult~
+        +_current_edition_first(results) list~SearchResult~
+    }
+
+    class RAGPipeline {
+        +BisData data
+        +HybridSearch search
+        +Generator generator
+        +ComplianceChecker compliance
+        +build_context(results) tuple
+        +build_user_prompt(processed, context) str
+        +answer(question, top_k) RAGAnswer
+    }
+
+    class Generator {
+        <<interface>>
+        +complete(system, user, max_tokens) str
+    }
+
+    class OpenAICompatibleGenerator {
+        +str model
+        +str base_url
+        +complete(system, user, max_tokens) str
+    }
+
+    class ExtractiveGenerator {
+        +complete(system, user, max_tokens) str
+    }
+
+    class ComplianceChecker {
+        +BisData data
+        +QCODatabase qco
+        +analyze(product_description, standards, sector) ComplianceReport
+        +resolve(item) ResolvedStandard
+        +_score(report) None
+        +_grade(report) str
+        +_detect_conflicts(standards) list
+    }
+
+    class QCODatabase {
+        +str source
+        +bool verified
+        +lookup(designation) Optional~QCOEntry~
+        +is_mandatory(designation) bool
+        +for_sector(sector) list~QCOEntry~
+    }
+
+    class QCOEntry {
+        +str is_number
+        +QCOEvidenceState evidence_state
+        +str ministry
+        +str notification
+    }
+
+    class TenderComplianceEngine {
+        +BisData data
+        +QCODatabase qco
+        +analyze(tender, product_description, sector) TenderComplianceMatrix
+        +_evaluate_requirement(req, assessed) TenderRequirementEvaluation
+        +_compute_score_and_grade(matrix) None
+    }
+
+    class TenderExtractionResult {
+        +list~TenderClause~ clauses
+        +list~TenderRequirement~ requirements
+        +list~str~ detected_standards
+    }
+
+    class TenderComplianceMatrix {
+        +float compliance_score
+        +str overall_grade
+        +list~TenderRequirementEvaluation~ evaluations
+        +list~TenderStandardAssessment~ standards_assessed
+    }
+
+    AppServices *-- BisData
+    AppServices *-- HybridSearch
+    AppServices *-- RAGPipeline
+    AppServices *-- ComplianceChecker
+    BisData o-- Standard
+    BisData o-- Chunk
+    RAGPipeline --> HybridSearch
+    RAGPipeline --> Generator
+    RAGPipeline --> ComplianceChecker
+    OpenAICompatibleGenerator ..|> Generator
+    ExtractiveGenerator ..|> Generator
+    ComplianceChecker --> BisData
+    ComplianceChecker --> QCODatabase
+    QCODatabase o-- QCOEntry
+    TenderComplianceEngine --> BisData
+    TenderComplianceEngine --> QCODatabase
+    TenderComplianceEngine ..> TenderExtractionResult : consumes
+    TenderComplianceEngine ..> TenderComplianceMatrix : produces

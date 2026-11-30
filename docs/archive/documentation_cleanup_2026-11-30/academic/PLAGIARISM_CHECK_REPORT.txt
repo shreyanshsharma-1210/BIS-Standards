@@ -1,0 +1,26 @@
+======================================================================
+PLAGIARISM / SIMILARITY ANALYSIS — BIS AI Standards Engine Papers
+======================================================================
+
+Date: 2026-11-30
+Research Paper: 2,294 words
+Review Paper  : 2,249 words
+
+── INTER-PAPER N-GRAM OVERLAP ───────────────────────────────────────
+  4-gram: Research→Review = 17.21%  |  Review→Research = 17.56%
+  6-gram: Research→Review = 16.33%  |  Review→Research = 16.67%
+  8-gram: Research→Review = 16.04%  |  Review→Research = 16.36%
+  10-gram: Research→Review = 15.72%  |  Review→Research = 16.04%
+
+── SHARED RUNS (>= 8 words) ─────────────────────────────────────────
+  Total shared runs: 5
+  [314w] "references bureau of indian standards act act no of parliament of india gazette of india mar g v cormack c l a clarke and s recipr..."
+  [36w] "thank their external mentor miss anushka joshi internal mentor prof deepak singh chouhan and project in charge prof pawan kumar gu..."
+  [35w] "authors mo furqan qureshi shreyansh sharma siddharth joshi somil jain department department of information technology institution ..."
+  [11w] "quality control orders reciprocal rank fusion retrieval augmented generation i introduction"
+  [10w] "under the bureau of indian standards act act no of"
+
+── VERDICT: MODERATE RISK
+  Some overlap exists. Review shared passages before submission.
+
+  NOTE: Formal iThenticate/Turnitin check is still required.

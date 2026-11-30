@@ -1,0 +1,61 @@
+flowchart LR
+    %% External Actors
+    PO(["Procurement Officer\n(Buyer / Tender Issuer)"])
+    QA(["Quality Assurance /\nStandards Engineer"])
+    ADMIN(["Project Evaluator /\nSystem Maintainer"])
+    LLM(["External LLM Provider\n(Optional: Groq / Ollama)"])
+
+    subgraph SYS["BIS AI Standards Engine (FastAPI + Next.js Decision-Support System)"]
+        direction TB
+        UC1(["UC-01: Search Indian Standards\n(BM25 + TF-IDF + Dense RRF)"])
+        UC2(["UC-02: Request Grounded AI\nRecommendation (/recommend)"])
+        UC3(["UC-03: Upload Product PDF for\nRecommendation (/recommend/pdf)"])
+        UC4(["UC-04: Evaluate Deterministic\nProduct Compliance (/compliance/check)"])
+        UC5(["UC-05: Analyse Tender PDF/DOCX/TXT\nCompliance Matrix (/tender/analyze/*)"])
+        UC6(["UC-06: Export DOCX, PDF, CSV\nand HTML Gap Reports"])
+        UC7(["UC-07: Browse & Filter Deduplicated\nStandards Catalogue (/standards)"])
+        UC8(["UC-08: View Corpus Coverage &\nEngine Health (/dashboard, /health)"])
+        UC9(["UC-09: Submit Citation Relevance\nFeedback (/feedback)"])
+
+        UC10(["UC-10: Verify Citations Against\nIndexed Corpus"])
+        UC11(["UC-11: Check QCO Regulatory\nEvidence State (44 Entries)"])
+        UC12(["UC-12: Normalize Engineering Units\n& Flag Supersessions"])
+    end
+
+    %% Actor to Use Case Associations
+    PO --> UC1
+    PO --> UC2
+    PO --> UC3
+    PO --> UC4
+    PO --> UC5
+    PO --> UC6
+
+    QA --> UC1
+    QA --> UC4
+    QA --> UC7
+    QA --> UC9
+    QA --> UC6
+
+    ADMIN --> UC7
+    ADMIN --> UC8
+
+    %% Include / Extend Relationships
+    UC2 -.->|"&lt;&lt;include&gt;&gt;"| UC1
+    UC2 -.->|"&lt;&lt;include&gt;&gt;"| UC10
+    UC3 -.->|"&lt;&lt;include&gt;&gt;"| UC2
+    UC4 -.->|"&lt;&lt;include&gt;&gt;"| UC11
+    UC4 -.->|"&lt;&lt;include&gt;&gt;"| UC12
+    UC5 -.->|"&lt;&lt;include&gt;&gt;"| UC11
+    UC5 -.->|"&lt;&lt;include&gt;&gt;"| UC12
+    UC7 -.->|"&lt;&lt;extend&gt;&gt; Inspect Replacement"| UC12
+
+    %% Optional LLM Interaction
+    UC2 -.->|"&lt;&lt;extend&gt;&gt; Optional Synthesis\n(Extractive fallback if offline)"| LLM
+
+    classDef actor fill:#0F3561,stroke:#0D213B,color:#FFFFFF,font-weight:bold;
+    classDef uc fill:#FFFFFF,stroke:#1C418E,stroke-width:1.5px,color:#0F172A;
+    classDef sub fill:#F4F6F9,stroke:#C25900,stroke-dasharray:4 3,color:#0F3561;
+
+    class PO,QA,ADMIN,LLM actor;
+    class UC1,UC2,UC3,UC4,UC5,UC6,UC7,UC8,UC9 uc;
+    class UC10,UC11,UC12 sub;
